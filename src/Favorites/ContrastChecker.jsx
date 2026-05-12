@@ -5,6 +5,7 @@
  * @author Sergey Osokin (modernized for AIS)
  * @license MIT
  * @category Favorites
+ * - this_file: Favorites/ContrastChecker.jsx
  * @requires Illustrator CS6 or higher
  *
  * WCAG 2.2 Compliance Standards:

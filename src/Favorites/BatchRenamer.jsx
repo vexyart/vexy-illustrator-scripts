@@ -5,6 +5,7 @@
  * @author Sergey Osokin (modernized for AIS)
  * @license MIT
  * @category Favorites
+ * - this_file: Favorites/BatchRenamer.jsx
  * @requires Illustrator CS6 or higher
  *
  * Features:

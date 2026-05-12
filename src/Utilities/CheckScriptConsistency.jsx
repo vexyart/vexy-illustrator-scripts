@@ -6,6 +6,7 @@
  * @category Utilities
  * @author Vexy Team
  * @license MIT
+ * - this_file: Utilities/CheckScriptConsistency.jsx
  *
  * @features
  * - Validate consistent error handling patterns (try-catch, AIS.Error.show)
@@ -58,7 +59,9 @@ var CFG = {
         aisErrorShow: /AIS\.Error\.show\(/g,
         mainFunction: /^function\s+main\s*\(\s*\)/m,
         entryPoint: /\(function\s*\(\s*\)\s*\{/m,
-        includeCore: /#include\s+".*lib\/core\.jsx"/,
+        // Accept either static include or dynamic evalFile-based core load
+        includeCoreStatic: /#include\s+".*lib\/core\.jsx"/,
+        includeCoreDynamic: /evalFile\([^\)]*core\.jsx[^\)]*\)/,
         buttonOKCancel: /cancelBtn|okBtn/gi
     },
 
@@ -209,7 +212,9 @@ function checkErrorHandling(content, violations, warnings) {
  */
 function checkStructure(content, violations, warnings) {
     // Check for required patterns
-    if (!CFG.patterns.includeCore.test(content)) {
+    // Core inclusion can be static (#include) or dynamic via vexy-ville.ini evalFile
+    var hasCore = CFG.patterns.includeCoreStatic.test(content) || CFG.patterns.includeCoreDynamic.test(content);
+    if (!hasCore) {
         violations.push('Missing #include for lib/core.jsx');
     }
 

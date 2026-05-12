@@ -5,6 +5,7 @@
  * @author Sergey Osokin (modernized for AIS)
  * @license MIT
  * @category Favorites
+ * - this_file: Favorites/FitArtboardsToArtwork.jsx
  * @requires Illustrator CS6 or higher
  *
  * Original: https://github.com/creold/illustrator-scripts

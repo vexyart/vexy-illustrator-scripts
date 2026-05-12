@@ -5,6 +5,7 @@
  * @author sky-chaser-high (modernized for AIS)
  * @license MIT
  * @category Favorites
+ * - this_file: Favorites/ExportAsPDF.jsx
  * @requires Illustrator CS6 or higher
  *
  * Features:

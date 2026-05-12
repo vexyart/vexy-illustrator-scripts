@@ -5,6 +5,7 @@
  * @author Adobe Illustrator Scripts
  * @license MIT
  * @category Favorites
+ * - this_file: Favorites/GoToLine.jsx
  * @requires Illustrator CC 2018 or higher
  */
 

@@ -1362,3 +1362,47 @@ Executed complete workflow:
 - Next steps (optional):
   - Spot-check a few scripts in Illustrator to confirm no runtime regressions.
   - If preferred, replace generic error titles with explicit names in scripts that lack `CFG.scriptName`.
+
+---
+
+## Session QUALITY-R6: Focused Reliability Checks (2025-11-11)
+
+### Objectives
+- Strengthen static checks without adding features
+- Improve traceability for key scripts
+- Reduce false positives in internal consistency utility
+
+### Changes
+1) test.sh enhancements
+   - Added header JSDoc verification (@version + @description within first 40 lines)
+   - Added English-only UI scan for French terms (excludes Utilities/ and .lib/)
+   - Added Favorites-specific this_file check
+
+2) this_file markers
+   - Added `- this_file:` to all 7 Favorites scripts
+
+3) Consistency utility
+   - Updated `src/Utilities/CheckScriptConsistency.jsx` to accept dynamic core load via evalFile(...core.jsx...)
+   - Added this_file to its header
+
+### /test Results
+Command: `bash ./test.sh`
+
+Output summary:
+- ES3 syntax: OK (0 violations)
+- //@target illustrator: OK (209/209)
+- ShowExternalJSXWarning: OK (209/209)
+- this_file summary: 20 / 209 files
+- Required this_file (core/ui/RoundCoordinates): OK
+- Header JSDoc: OK (all files have @version and @description)
+- English-only UI: OK (no French terms outside Utilities/)
+- Favorites this_file: OK (all Favorites have markers)
+- All checks passed.
+
+### Risk & Confidence
+- Risk: LOW (static checks + metadata only)
+- Confidence: 99% (rg-based checks deterministic, localized changes)
+
+### Next Suggestions
+- Gradually expand this_file coverage category-by-category
+- Consider a script to auto-insert this_file based on path

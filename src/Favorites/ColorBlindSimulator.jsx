@@ -5,6 +5,7 @@
  * @author Sergey Osokin (modernized for AIS)
  * @license MIT (with HCIRN permission for simulation algorithm)
  * @category Favorites
+ * - this_file: Favorites/ColorBlindSimulator.jsx
  * @requires Illustrator CS6 or higher
  *
  * Adobe is limited to two settings in View > Proof Setup.

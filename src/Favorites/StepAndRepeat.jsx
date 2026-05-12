@@ -5,6 +5,7 @@
  * @author sky-chaser-high (modernized for AIS)
  * @license MIT
  * @category Favorites
+ * - this_file: Favorites/StepAndRepeat.jsx
  * @requires Illustrator CS4 or higher
  *
  * Features:

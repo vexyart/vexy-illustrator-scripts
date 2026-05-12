@@ -14,6 +14,25 @@ All notable changes to the Adobe Illustrator Scripts modernization project.
 - Implementing LAScripts wrapper functionality (72 scripts)
 - Modernizing Quality 4 English scripts (remaining)
 
+### Recent Updates - 2025-11-11
+
+#### Quality Round 6: Focused Reliability Checks (2025-11-11QUALITY-R6) ✅ COMPLETE
+- Strengthened static validation without adding features
+- test.sh enhancements:
+  - Header JSDoc check: require @version and @description in first 40 lines of every .jsx
+  - English-only UI: scan for common French UI terms (excludes Utilities/ and .lib/)
+  - Favorites-specific this_file check
+- Traceability improvements:
+  - Added `- this_file:` markers to all 7 Favorites scripts
+- Accuracy improvement:
+  - `src/Utilities/CheckScriptConsistency.jsx` now accepts dynamic core load via `evalFile(...core.jsx...)` in addition to static `#include "...lib/core.jsx"`
+
+Results:
+- `./test.sh` → All checks passed
+- this_file coverage: 20 / 209 files (Favorites complete)
+- ES3 compliance unchanged at 100%
+- Risk: LOW | Confidence: 99%
+
 ### Recent Updates - 2025-10-27
 
 #### Quality Round 3: Template Fix + Library Enhancement + API Documentation (2025-10-27QUALITY-R3) ✅ COMPLETE

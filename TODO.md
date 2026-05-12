@@ -274,3 +274,50 @@ stringify: function(obj) {
 ## All Tasks Complete ✅
 
 No remaining tasks in TODO.md. All Round 4 quality improvements implemented and tested.
+
+---
+
+## Round 6 - Focused Reliability Checks (2025-11-11)
+
+Small, targeted improvements to increase robustness and reduce false positives without adding new features.
+
+### Task 1: Enhance test.sh with stronger static checks
+
+**Priority:** HIGH
+**Estimated Time:** 20 minutes
+**Scope:** CI-like safety nets
+
+- [x] Add header JSDoc check: ensure each .jsx has @version and @description within first 40 lines
+- [x] Add English-only UI scan: fail if French UI terms exist outside Utilities/ and .lib/
+- [x] Keep checks fast and repo-local (rg-based)
+
+Acceptance:
+- `./test.sh` prints "OK" messages for both checks and finishes with "All checks passed."
+
+### Task 2: Add this_file markers to Favorites
+
+**Priority:** MEDIUM
+**Estimated Time:** 10 minutes
+**Scope:** Improve file traceability per AGENTS.md
+
+- [x] Insert `- this_file: Favorites/<Name>.jsx` in header of all 7 Favorites scripts
+- [x] Extend `test.sh` to require this_file in all Favorites/*.jsx
+
+Acceptance:
+- `./test.sh` shows "OK: Favorites files have this_file markers"
+
+### Task 3: Reduce false positives in consistency checker
+
+**Priority:** MEDIUM
+**Estimated Time:** 10 minutes
+**Scope:** Accuracy improvement
+
+- [x] Update `src/Utilities/CheckScriptConsistency.jsx` to accept dynamic core load via `evalFile(...core.jsx...)` in addition to `#include "...lib/core.jsx"`
+- [x] Add `- this_file: Utilities/CheckScriptConsistency.jsx` to header
+
+Acceptance:
+- Utility no longer flags scripts that dynamically load core via vexy-ville.ini
+
+### Status
+
+All tasks implemented and verified on 2025-11-11.
