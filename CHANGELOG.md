@@ -4,6 +4,30 @@ All notable changes to the Adobe Illustrator Scripts modernization project.
 
 ## [Unreleased]
 
+### Added
+- **Portable static-validation CI** (`.github/workflows/validate.yml`) running
+  `tools/validate_scripts.py` on every push and pull request. ExtendScript cannot
+  execute outside Illustrator, so this is the project's stand-in for a test suite.
+- **`tools/validate_scripts.py`** — a dependency-free validator that parses every
+  `src/**/*.jsx` file with a comment-, string-, and regex-aware lexer, then:
+  rejects ES5/ES6+ tokens in real code (the meta-tooling scripts that lint for ES6
+  in their own strings no longer trip the check, so `Utilities/` is validated too
+  rather than excluded as in `test.sh`); requires `@version` and `@description`
+  headers; and prints a per-category inventory. Verified green across all 212
+  tracked source files (209 scripts + library) and proven to fail on injected
+  `const`/`=>` violations.
+
+### Changed
+- **README rewritten** from 630 lines to a focused ~130. Removed contradictory
+  progress figures (it previously claimed both "208/426 48.8%" and "52/426 12.2%"),
+  the "10/10 quality" badges, and marketing filler. It now leads with what the
+  scripts do, grounds every number in the verified inventory (209 scripts, 18
+  categories), and documents the `python3 tools/validate_scripts.py` check.
+
+### Added — assets
+- `docs/assets/icon.png` — Steinberg-style single-line project icon (1024×1024, 256 KB).
+
+
 ### 🎉 MAJOR MILESTONE: 50% COMPLETE! 🎉
 - **214/426 scripts (50.2%)** - Halfway point achieved!
 - 99.5% ES3 compliance | 99.5% AIS framework integration

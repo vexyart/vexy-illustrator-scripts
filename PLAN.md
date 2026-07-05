@@ -5,6 +5,16 @@
 **Date:** 2025-10-27  
 **Scope:** Transform the AIS framework into a Vexy-branded, modular library with installer, modern ES3 patterns, and Illustrator CC 2025 validation.
 
+## Status note — 2026-07-05
+
+Scaffolding and release infrastructure landed independently of the script-modernization
+roadmap below: a portable Python static-validation CI (`tools/validate_scripts.py` +
+`.github/workflows/validate.yml`) now guards the ES3 constraint and header consistency on
+every push, the README is rewritten to match the verified inventory (209 scripts, 18
+categories), and a project icon is in `docs/assets/`. The per-phase script-modernization
+plan below is unchanged.
+
+
 ---
 
 ## Executive Summary

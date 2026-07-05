@@ -1,3 +1,15 @@
+# TODO
+
+## Done — 2026-07-05 scaffolding/release pass
+
+- [x] Add portable static-validation CI (`.github/workflows/validate.yml`).
+- [x] Add `tools/validate_scripts.py` (ES3 lexer + header + inventory checks); green on all 212 source files.
+- [x] Rewrite `README.md` (630 -> ~130 lines); remove contradictory stats and hype, ground numbers in the verified inventory.
+- [x] Generate `docs/assets/icon.png` (Steinberg-style line icon, <500 KB).
+- [x] Update `CHANGELOG.md`.
+
+---
+
 # TODO - Quality Improvement Tasks Round 4
 
 **Date:** 2025-10-27
