@@ -1,8 +1,9 @@
 # Vexy Illustrator Scripts - Refactoring & Modernization Plan
+
 <!-- this_file: PLAN.md -->
 
-**Version:** 2.0.0  
-**Date:** 2025-10-27  
+**Version:** 2.0.0\
+**Date:** 2025-10-27\
 **Scope:** Transform the AIS framework into a Vexy-branded, modular library with installer, modern ES3 patterns, and Illustrator CC 2025 validation.
 
 ## Status note — 2026-07-05
@@ -14,23 +15,23 @@ every push, the README is rewritten to match the verified inventory (209 scripts
 categories), and a project icon is in `docs/assets/`. The per-phase script-modernization
 plan below is unchanged.
 
-
----
+______________________________________________________________________
 
 ## Executive Summary
 
 Modernize the Adobe Illustrator Scripts framework by migrating from the AIS namespace to the Vexy brand while expanding shared libraries, delivering an installer, and tightening quality standards without breaking ES3 compatibility.
 
-**Current State:** 208/426 scripts modernized (48.8%) with two shared files (core.jsx 958 lines, ui.jsx 481 lines); AIS namespace and manual installation remain; ES3 compliance is 100%.  
+**Current State:** 208/426 scripts modernized (48.8%) with two shared files (core.jsx 958 lines, ui.jsx 481 lines); AIS namespace and manual installation remain; ES3 compliance is 100%.\
 **Target State:** 10+ modular libraries (~4,200 lines) under the Vexy namespace, a GUI installer, codified modern ES3 patterns, validated Adobe Illustrator CC 2025 support, and an improved developer experience.
 
----
+______________________________________________________________________
 
 ## Quick Reference
 
 Transform the AIS framework into the Vexy framework with expanded libraries, installer, and patterns.
 
 ### Timeline
+
 ```
 Week 1-4   ████████░░░░░░░░ Phase 1: Library Expansion (13 files, 4.2k lines)
 Week 5-6   ████░░░░░░░░░░░░ Phase 2: Vexy Branding (208 scripts)
@@ -45,31 +46,34 @@ Total: 13-15 weeks (~3.5 months)
 ```
 
 ### Key Deliverables by Phase
-| Phase | Input | Output | Critical Path |
-|-------|-------|--------|---------------|
-| **1** | 2 libs (1.4k) | 13 libs (4.2k) | Core APIs |
-| **2** | AIS namespace | Vexy namespace | All 208 scripts |
-| **3** | Manual install | GUI installer | Platform testing |
-| **4** | Basic patterns | 6 modern patterns | ES3 compliance |
-| **5** | Unknown compat | AI 2025 verified | Version detection |
-| **6** | 20k docs | 25k docs | API reference |
-| **7** | No tests | Multi-platform | Regression suite |
-| **8** | Draft | v2.0.0 release | Go/no-go decision |
 
-**Critical Dependencies:** Phase 1 → Phase 2 → Phase 3; Phase 4 runs alongside Phase 2; Phase 5 runs alongside Phase 4; Phase 6 follows Phases 1–5; Phase 7 requires prior phases; Phase 8 depends on Phase 7.  
+| Phase | Input          | Output            | Critical Path     |
+| ----- | -------------- | ----------------- | ----------------- |
+| **1** | 2 libs (1.4k)  | 13 libs (4.2k)    | Core APIs         |
+| **2** | AIS namespace  | Vexy namespace    | All 208 scripts   |
+| **3** | Manual install | GUI installer     | Platform testing  |
+| **4** | Basic patterns | 6 modern patterns | ES3 compliance    |
+| **5** | Unknown compat | AI 2025 verified  | Version detection |
+| **6** | 20k docs       | 25k docs          | API reference     |
+| **7** | No tests       | Multi-platform    | Regression suite  |
+| **8** | Draft          | v2.0.0 release    | Go/no-go decision |
+
+**Critical Dependencies:** Phase 1 → Phase 2 → Phase 3; Phase 4 runs alongside Phase 2; Phase 5 runs alongside Phase 4; Phase 6 follows Phases 1–5; Phase 7 requires prior phases; Phase 8 depends on Phase 7.\
 **Parallelization Opportunities:** Run Phase 4 during Phase 2 and Phase 5 during Phase 4 when resources allow.
 
 **Decision Tree:** Implementers run the Pre-Implementation Checklist then start Phase 1 Task 1.1; Testers jump to Phase 7; Documenters focus on Phase 6; Planners review the Executive Summary and this Quick Reference.
 
 ### Risk Snapshot
-| Risk | Level | Mitigation |
-|------|-------|------------|
-| Namespace breaking changes | 🔴 HIGH | Regression testing plus compatibility layer |
-| ES3 compliance violations | 🟡 MEDIUM | Automated grep checks and reviews |
-| Installer platform issues | 🟡 MEDIUM | macOS/Windows testing matrix |
-| Performance regression | 🟢 LOW | Benchmark before/after |
+
+| Risk                       | Level     | Mitigation                                  |
+| -------------------------- | --------- | ------------------------------------------- |
+| Namespace breaking changes | 🔴 HIGH   | Regression testing plus compatibility layer |
+| ES3 compliance violations  | 🟡 MEDIUM | Automated grep checks and reviews           |
+| Installer platform issues  | 🟡 MEDIUM | macOS/Windows testing matrix                |
+| Performance regression     | 🟢 LOW    | Benchmark before/after                      |
 
 ### Success Checklist (Must Have)
+
 - [ ] Thirteen Vexy library modules built and verified
 - [ ] All 208 scripts migrated from AIS → Vexy namespace
 - [ ] GUI installer operational
@@ -79,80 +83,92 @@ Total: 13-15 weeks (~3.5 months)
 - [ ] No behavioural regressions in existing scripts
 
 ### Code Statistics at a Glance
-| Metric | Current | Target | Change |
-|--------|---------|--------|--------|
-| Library files | 2 | 13 | +550% |
-| Library lines | 1,439 | 4,200 | +192% |
-| Script lines | ~66,000 | ~68,000 | +3% |
-| Doc lines | 20,000 | 25,000 | +25% |
-| **Total** | **~87,500** | **~98,000** | **+12%** |
+
+| Metric        | Current     | Target      | Change   |
+| ------------- | ----------- | ----------- | -------- |
+| Library files | 2           | 13          | +550%    |
+| Library lines | 1,439       | 4,200       | +192%    |
+| Script lines  | ~66,000     | ~68,000     | +3%      |
+| Doc lines     | 20,000      | 25,000      | +25%     |
+| **Total**     | **~87,500** | **~98,000** | **+12%** |
 
 ### Getting Started (For Implementers)
+
 1. Read Executive Summary (10 min), Phase 1 Library Expansion (20 min), and the Pre-Implementation Checklist (5 min).
-2. Set up: `git checkout -b refactor/vexy-2.0`, back up the codebase, and review the ES3 compliance guide.
-3. Start small: prototype `prefs.jsx`, test with one Favorites script, iterate and validate.
-4. Reference: Phase 1.2 for APIs, Phase 4 for patterns, Phase 7 for validation.
+1. Set up: `git checkout -b refactor/vexy-2.0`, back up the codebase, and review the ES3 compliance guide.
+1. Start small: prototype `prefs.jsx`, test with one Favorites script, iterate and validate.
+1. Reference: Phase 1.2 for APIs, Phase 4 for patterns, Phase 7 for validation.
 
 ### Key Contacts & Resources
+
 - Master plan: PLAN.md (this file)
 - Work log: WORK.md
 - Active issues: TODO.md
 - Change history: CHANGELOG.md
 - Upcoming Phase 6 docs: VEXY_FRAMEWORK.md, LIBRARY_REFERENCE.md, MIGRATION_GUIDE.md, INSTALLER_GUIDE.md
 
----
+______________________________________________________________________
 
 ## Pre-Implementation Checklist
 
 Complete these tasks before starting Phase 1; total setup time ≈2.5 hours.
 
 ### 1. Project Setup (30 min)
+
 - [ ] `git checkout -b refactor/vexy-2.0`; tag baseline with `git tag -a v1.0-pre-refactor -m "Baseline before Vexy refactoring"` and `git push origin v1.0-pre-refactor`.
 - [ ] Back up repository: `tar -czf vexy-scripts-backup-$(date +%Y%m%d).tar.gz src/ *.md *.toml`.
 - [ ] Back up settings: `cp -r ~/Documents/Adobe\ Scripts ~/Documents/Adobe\ Scripts.backup`.
 - [ ] Capture current library versions: `grep "version:" src/.lib/*.jsx > lib-versions-baseline.txt`.
 
 ### 2. Environment Verification (15 min)
+
 - Confirm Illustrator 2025 is installed, text editor supports ES3 linting, Git is configured with proper ignores, and a comparison tool (diff/meld) is available.
-- Create `check-es3.sh` that prints “Checking for ES6+ syntax violations...” then runs `grep -rn "const \|let \|=>\|class \|\`" src/.lib/*.jsx src/Favorites/*.jsx || echo "✓ No violations found"`; `chmod +x check-es3.sh`; run `./check-es3.sh`.
+- Create `check-es3.sh` that prints “Checking for ES6+ syntax violations...” then runs `grep -rn "const \|let \|=>\|class \|\`" src/.lib/*.jsx src/Favorites/*.jsx || echo "✓ No violations found"`; `chmod +x check-es3.sh`; run `./check-es3.sh\`.
 - Prepare a Markdown library template with “Library Name”, “Version”, “Purpose”, “API Reference”, “Usage Examples”, and “Dependencies”.
 
 ### 3. Communication Plan (15 min)
+
 - Notify stakeholders about the refactor start, circulate PLAN.md, schedule weekly status updates, and open a Slack/Discord/email channel.
 - Create GitHub issues #1–#8 (Phase 1 Library Expansion, Phase 2 Vexy Branding, Phase 3 Installer Development, Phase 4 Modern Patterns, Phase 5 AI 2025 Compatibility, Phase 6 Documentation Updates, Phase 7 Testing & Validation, Phase 8 Release Preparation) and set up a project board or kanban.
 
 ### 4. Testing Infrastructure (30 min)
+
 - Build an Illustrator test file containing rectangles, circles, text frames, paths, groups, 3–5 layers, three artboards, and RGB plus CMYK swatches; save as `test-document.ai`.
 - Draft `TestLibraryName.jsx` with `#include "src/.lib/core.jsx"` and the target library, counters for passed/failed checks, and an alert summarising results.
 - Create a benchmark script that records `new Date().getTime()` before/after operations, alerts `Execution time: Xms`, and log baselines to `performance-baseline.txt`.
 
 ### 5. Risk Mitigation (20 min)
+
 - Document rollback: checkout `main`, restore `vexy-scripts-backup-[date].tar.gz`, copy `~/Documents/Adobe Scripts.backup` back into place, notify stakeholders, log lessons learned.
 - Define contingency plans: Plan A full refactor (15 weeks), Plan B phased rollout (20 weeks, safer), Plan C library-only refactor (8 weeks); write decision criteria for switching.
 
 ### 6. Phase 1 Preparation (30 min)
+
 - Prioritise libraries: `prefs.jsx` → `file.jsx` → `color.jsx` → `geometry.jsx` → `selection.jsx`/`artboard.jsx`/`path.jsx`/`text.jsx`/`layer.jsx`/`export.jsx`.
 - Create stub files (e.g., `Vexy.Prefs.load(scriptName, defaults)`, `Vexy.Prefs.save(scriptName, settings)`) for every module, review signatures with the team, and secure approval before coding.
 
 ### 7. Final Verification (10 min)
+
 - Confirm backups, branch push, environment checks, ES3 script execution, test assets, stakeholder notifications, benchmark baselines, rollback documentation, Phase 1 priorities, and API stubs.
 - Record Go/No-Go approvals (project sponsor, technical lead, timeline, resources).
 - Critical path items: version control, backups, ES3 validation, rollback plan, Go/No-Go signoff.
 - Optional items (can slip into Phase 1): detailed performance benchmarking, full test harness build-out, project board automation.
 
----
+______________________________________________________________________
 
 ## Phase 1: Library Expansion & Modularization
 
 **Priority:** CRITICAL | **Estimate:** 3–4 weeks | **Status:** Planning
 
 ### 1.1 Core Library Enhancements (`src/.lib/core.jsx`)
+
 - Current: 958 lines; target: 800 lines after extracting specialised utilities.
 - Keep: Vexy namespace bootstrap, version management, error handling, logging, string/number/array helpers, system detection, document helpers.
 - Extract to specialised libraries: settings → `prefs.jsx`; color → `color.jsx`; geometry → `geometry.jsx`; file I/O → `file.jsx`.
 - Extend `Vexy.Core` with `version '2.0.0'`, `name 'Vexy Illustrator Scripts'`, `vendor 'Vexy.art'`, `minIllustratorVersion 16 (CS4 2012)`, `maxTestedVersion 29 (CC 2025)`, boolean `debugMode`, and methods `isCompatible(minVersion, maxVersion)`, `getVersionInfo()`, `toggleDebug()`, `registerScript(name, version, category)`.
 
 ### 1.2 New Specialized Libraries
+
 - **`prefs.jsx` (~250 lines):** Unified settings persistence; functions `getSettingsFolder()`, `ensureSettingsFolder()`, `load()`, `save()`, `exists()`, `reset()`, `exportSettings()`, `importSettings()`, `migrateFrom()`, plus `paths.settings = Folder.myDocuments + '/Vexy Scripts/Settings/'`, `paths.temp = Folder.temp + '/Vexy Scripts/'`, `paths.logs = Folder.myDocuments + '/Vexy Scripts/Logs/'`.
 - **`color.jsx` (~300 lines):** Color conversions (`rgbToHex`, `hexToRgb`, `rgbToCmyk`, `cmykToRgb`, `rgbToHsl`, `hslToRgb`), utilities (`isGrayscale`, `getColorBrightness`, `invertColor`, `blendColors`), accessibility (`getContrastRatio`, `meetsWCAG_AA`, `meetsWCAG_AAA`, `suggestAccessibleColor`), simulations (`simulateProtanopia`, `simulateDeuteranopia`, `simulateTritanopia`), palette helpers (`generatePalette`, `extractColorsFromSelection`, `applyColorToSelection`).
 - **`geometry.jsx` (~350 lines):** Point math (`distance`, `midpoint`, `angle`, `rotate`), bounds (`getBounds`, `getVisibleBounds`, `getGeometricBounds`, `centerOfBounds`), shapes (`circumcircle`, `inscribedCircle`, `polygonArea`), intersections (`linesIntersect`, `pointInPolygon`, `pathsOverlap`), alignment (`alignToGrid`, `snapToAngle`), transforms (`getTransformMatrix`, `applyMatrix`, `decomposeMatrix`).
@@ -165,45 +181,52 @@ Complete these tasks before starting Phase 1; total setup time ≈2.5 hours.
 - **`file.jsx` (~250 lines):** File ops (`read`, `write`, `append`, `exists`, `delete`), folder ops (`createFolder`, `ensureFolder`, `listFiles`, `listFolders`), path helpers (`join`, `dirname`, `basename`, `extension`, `normalize`), platform helpers (`getPathSeparator`, `toSystemPath`), JSON (`readJSON`, `writeJSON`), CSV (`readCSV`, `writeCSV`).
 
 ### 1.3 UI Library Enhancements (`src/.lib/ui.jsx`)
+
 - Expand from 481 to ~650 lines.
 - `Vexy.UI.version = '2.0.0'`; provide `DialogBuilder(title, size)`.
 - Components: `createProgressBar`, `createColorPicker`, `createFileSelector`, `createTabPanel`, `createTree`, `createSplitter`, `createScrollPanel`.
 - Utilities: `validateInput`, `addTooltip`, `addHelpButton`, `applyTheme` (light/dark).
 
 ### 1.4 Library Loading & Dependencies
+
 - Create `src/.lib/vexy.jsx` as the loader: statically `#include "core.jsx"` and `#include "ui.jsx"`.
 - Document static include requirements for specialised libraries (`#include ".lib/prefs.jsx"`, etc.); dynamic `#include` is unsupported in ExtendScript.
 - Maintain `Vexy.version = '2.0.0'`, `Vexy.loaded = { core: true, ui: true }`, and `Vexy.require(module)` for tracking only.
 
----
+______________________________________________________________________
 
 ## Phase 2: Vexy Branding Implementation
 
 **Priority:** HIGH | **Estimate:** 1–2 weeks | **Status:** Planning
 
 ### 2.1 Namespace Migration
+
 - Replace `AIS` with `Vexy`, update `AIS.` references, rename “Adobe Illustrator Scripts” → “Vexy Illustrator Scripts”, and “AIS Library” → “Vexy Framework”.
 - Update all JSDoc annotations (`@namespace Vexy`) across the 13 libraries, 208 production scripts, documentation, tests, and templates.
 
 ### 2.2 Branding Elements
+
 - Implement `Vexy.UI.Branding.addHeader(dialog)` with ASCII logo:
   ```
   _   _
- | | | | ___ __  __ _   _
- | | | |/ _ \ \/ /| | | |
- | |_| |  __/ >  < | |_| |
-  \___/ \___|/_/\_\\__, |
-                    |___/
   ```
+
+| | | | \_\_\_ \_\_ \_\_ _ \_
+| | | |/ _ \\ / /| | | |
+| |_| | \_\_/ > < | |_| |
+\___/ \___|/_/\_\\__, |
+|___/
+
+```
 - Implement `addFooter(dialog, scriptName, version)` producing a 50-character `'━'` separator via a loop (ES3 has no `.repeat`) and displaying `scriptName + ' v' + version + ' | Vexy.art'`.
 - Provide `showAbout(scriptName, version, description)` to surface branded information.
 
 ### 2.3 Settings & Logs Directory Structure
 - New tree under `~/Documents/Vexy Scripts/`:
-  - `Settings/` with JSON files (e.g., StepAndRepeat.json, BatchRenamer.json)
-  - `Logs/` with `errors.log`, `debug.log`, `install.log`
-  - `Temp/` for scratch files
-  - `Backups/` for archived settings
+- `Settings/` with JSON files (e.g., StepAndRepeat.json, BatchRenamer.json)
+- `Logs/` with `errors.log`, `debug.log`, `install.log`
+- `Temp/` for scratch files
+- `Backups/` for archived settings
 - `Vexy.Migration.migrateSettings()` copies files from `~/Documents/Adobe Scripts/` to the new structure, updates JSON paths, and logs the migration outcome.
 
 ---
@@ -435,3 +458,4 @@ Complete these tasks before starting Phase 1; total setup time ≈2.5 hours.
 **Document Version:** 2.0.0  
 **Last Updated:** 2025-10-27  
 **Status:** Draft – Awaiting Review
+```

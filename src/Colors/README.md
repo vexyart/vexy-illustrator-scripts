@@ -11,6 +11,7 @@
 **Description:** Match gradient stop locations and midpoints across multiple gradient swatches.
 
 **Features:**
+
 - Copy rampPoint positions between gradients
 - Copy midPoint positions for smooth transitions
 - Works with swatches panel selections
@@ -19,11 +20,12 @@
 
 **Usage:** Select 2+ gradient swatches, run script to match stop positions from first to others.
 
----
+______________________________________________________________________
 
 ## Gradient Operations
 
 ### Stop Management
+
 - **MatchGradientStops.jsx** 🆕 (215 lines) - Match stop locations across gradients
 - **DistributeGradientStops.jsx** - Evenly space gradient stops
 - **ReverseGradientColor.jsx** - Reverse gradient color order
@@ -58,13 +60,14 @@
 - **GetColorLascripts.jsx** - Extract/sample colors from objects
 - **SetColorLascripts.jsx** - Set specific colors to objects
 
----
+______________________________________________________________________
 
 **Total:** 18 color scripts covering gradients, swatches, conversion, and replacement.
 
 **Legend:** 🆕 = Added in Round 39 (2025-10-27)
 
 **Common Workflows:**
+
 - **Gradient matching:** Select gradient swatches → MatchGradientStops → Uniform positioning
 - **Color import:** ImportCSVtoSwatch → Load brand colors → Apply to artwork
 - **Color conversion:** ConvertToGlobalColor → Make colors editable globally

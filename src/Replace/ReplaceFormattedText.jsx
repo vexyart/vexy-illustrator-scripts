@@ -16,12 +16,16 @@
  * Original: 190 lines | Modernized: 220 lines
  */
 
-
-
-
 //@target illustrator
-var c=File(Folder.myDocuments+"/Adobe Scripts/vexy-ville.ini");if(c.exists){c.open('r');var p=c.read();c.close();var l=File(p+".lib/core.jsx");if(l.exists)$.evalFile(l.fsName);}
-app.preferences.setBooleanPreference('ShowExternalJSXWarning', false);
+var c = File(Folder.myDocuments + "/Adobe Scripts/vexy-ville.ini");
+if (c.exists) {
+	c.open("r");
+	var p = c.read();
+	c.close();
+	var l = File(p + ".lib/core.jsx");
+	if (l.exists) $.evalFile(l.fsName);
+}
+app.preferences.setBooleanPreference("ShowExternalJSXWarning", false);
 
 // ============================================================================
 // MAIN FUNCTION
@@ -31,34 +35,35 @@ app.preferences.setBooleanPreference('ShowExternalJSXWarning', false);
  * Main entry point
  */
 function main() {
-    try {
-        var doc = app.activeDocument;
-        var sel = doc.selection;
+	try {
+		var doc = app.activeDocument;
+		var sel = doc.selection;
 
-        // Get all text frames from selection
-        var textFrames = getTextFrames(sel);
+		// Get all text frames from selection
+		var textFrames = getTextFrames(sel);
 
-        if (textFrames.length === 0) {
-            alert('No text frames selected\nSelect at least one text frame and try again');
-            return;
-        }
+		if (textFrames.length === 0) {
+			alert(
+				"No text frames selected\nSelect at least one text frame and try again",
+			);
+			return;
+		}
 
-        // Get clipboard content
-        var clipboardText = getClipboardText(sel);
+		// Get clipboard content
+		var clipboardText = getClipboardText(sel);
 
-        if (!clipboardText) {
-            alert('Clipboard is empty\nCopy some text and try again');
-            return;
-        }
+		if (!clipboardText) {
+			alert("Clipboard is empty\nCopy some text and try again");
+			return;
+		}
 
-        // Replace content in all text frames
-        for (var i = 0; i < textFrames.length; i++) {
-            replaceWithFormattedText(textFrames[i], clipboardText);
-        }
-
-    } catch (err) {
-        AIS.Error.show('Failed to replace formatted text', err);
-    }
+		// Replace content in all text frames
+		for (var i = 0; i < textFrames.length; i++) {
+			replaceWithFormattedText(textFrames[i], clipboardText);
+		}
+	} catch (err) {
+		AIS.Error.show("Failed to replace formatted text", err);
+	}
 }
 
 // ============================================================================
@@ -71,21 +76,21 @@ function main() {
  * @returns {Array} Array of text frames
  */
 function getTextFrames(collection) {
-    var result = [];
+	var result = [];
 
-    for (var i = 0; i < collection.length; i++) {
-        var item = collection[i];
+	for (var i = 0; i < collection.length; i++) {
+		var item = collection[i];
 
-        if (item.typename === 'TextFrame') {
-            result.push(item);
-        } else if (item.typename === 'GroupItem') {
-            // Recursive: process group contents
-            var groupFrames = getTextFrames(item.pageItems);
-            result = result.concat(groupFrames);
-        }
-    }
+		if (item.typename === "TextFrame") {
+			result.push(item);
+		} else if (item.typename === "GroupItem") {
+			// Recursive: process group contents
+			var groupFrames = getTextFrames(item.pageItems);
+			result = result.concat(groupFrames);
+		}
+	}
 
-    return result;
+	return result;
 }
 
 /**
@@ -94,32 +99,31 @@ function getTextFrames(collection) {
  * @returns {String} Clipboard text content
  */
 function getClipboardText(originalSelection) {
-    var clipboardText = '';
+	var clipboardText = "";
 
-    try {
-        // Paste to get clipboard content
-        app.paste();
+	try {
+		// Paste to get clipboard content
+		app.paste();
 
-        // Get content from pasted item
-        if (app.selection.length > 0) {
-            var pastedItem = app.selection[0];
+		// Get content from pasted item
+		if (app.selection.length > 0) {
+			var pastedItem = app.selection[0];
 
-            if (pastedItem.typename === 'TextFrame') {
-                clipboardText = pastedItem.contents;
-            }
+			if (pastedItem.typename === "TextFrame") {
+				clipboardText = pastedItem.contents;
+			}
 
-            // Remove pasted item
-            pastedItem.remove();
-        }
+			// Remove pasted item
+			pastedItem.remove();
+		}
 
-        // Restore original selection
-        app.selection = originalSelection;
+		// Restore original selection
+		app.selection = originalSelection;
+	} catch (err) {
+		// Clipboard might be empty or contain non-text
+	}
 
-    } catch (err) {
-        // Clipboard might be empty or contain non-text
-    }
-
-    return clipboardText;
+	return clipboardText;
 }
 
 /**
@@ -128,19 +132,18 @@ function getClipboardText(originalSelection) {
  * @param {String} newText - New text content from clipboard
  */
 function replaceWithFormattedText(textFrame, newText) {
-    try {
-        // Step 1: Extract character attributes from each paragraph
-        var originalStyles = extractParagraphStyles(textFrame);
+	try {
+		// Step 1: Extract character attributes from each paragraph
+		var originalStyles = extractParagraphStyles(textFrame);
 
-        // Step 2: Replace text content
-        textFrame.contents = newText;
+		// Step 2: Replace text content
+		textFrame.contents = newText;
 
-        // Step 3: Apply original styles to new paragraphs
-        applyParagraphStyles(textFrame, originalStyles);
-
-    } catch (err) {
-        // Skip this text frame if error occurs
-    }
+		// Step 3: Apply original styles to new paragraphs
+		applyParagraphStyles(textFrame, originalStyles);
+	} catch (err) {
+		// Skip this text frame if error occurs
+	}
 }
 
 /**
@@ -149,28 +152,28 @@ function replaceWithFormattedText(textFrame, newText) {
  * @returns {Array} Array of character attribute objects
  */
 function extractParagraphStyles(textFrame) {
-    var styles = [];
+	var styles = [];
 
-    try {
-        var paragraphs = textFrame.paragraphs;
+	try {
+		var paragraphs = textFrame.paragraphs;
 
-        for (var i = 0; i < paragraphs.length; i++) {
-            var para = paragraphs[i];
+		for (var i = 0; i < paragraphs.length; i++) {
+			var para = paragraphs[i];
 
-            // Only extract style from non-empty paragraphs
-            if (para.contents.replace(/^\s+|\s+$/g, '').length > 0) {
-                if (para.characters.length > 0) {
-                    var charAttrs = para.characters[0].characterAttributes;
-                    var styleCopy = copyCharacterAttributes(charAttrs);
-                    styles.push(styleCopy);
-                }
-            }
-        }
-    } catch (err) {
-        // Return whatever styles we collected
-    }
+			// Only extract style from non-empty paragraphs
+			if (para.contents.replace(/^\s+|\s+$/g, "").length > 0) {
+				if (para.characters.length > 0) {
+					var charAttrs = para.characters[0].characterAttributes;
+					var styleCopy = copyCharacterAttributes(charAttrs);
+					styles.push(styleCopy);
+				}
+			}
+		}
+	} catch (err) {
+		// Return whatever styles we collected
+	}
 
-    return styles;
+	return styles;
 }
 
 /**
@@ -179,29 +182,32 @@ function extractParagraphStyles(textFrame) {
  * @param {Array} styles - Array of character attribute objects
  */
 function applyParagraphStyles(textFrame, styles) {
-    if (styles.length === 0) {
-        return;
-    }
+	if (styles.length === 0) {
+		return;
+	}
 
-    try {
-        var paragraphs = textFrame.paragraphs;
-        var styleIndex = 0;
+	try {
+		var paragraphs = textFrame.paragraphs;
+		var styleIndex = 0;
 
-        for (var i = 0; i < paragraphs.length; i++) {
-            var para = paragraphs[i];
+		for (var i = 0; i < paragraphs.length; i++) {
+			var para = paragraphs[i];
 
-            // Only apply to non-empty paragraphs
-            if (para.contents.replace(/^\s+|\s+$/g, '').length > 0) {
-                // Use corresponding style, or last style if we run out
-                var style = (styleIndex < styles.length) ? styles[styleIndex] : styles[styles.length - 1];
+			// Only apply to non-empty paragraphs
+			if (para.contents.replace(/^\s+|\s+$/g, "").length > 0) {
+				// Use corresponding style, or last style if we run out
+				var style =
+					styleIndex < styles.length
+						? styles[styleIndex]
+						: styles[styles.length - 1];
 
-                applyCharacterAttributes(style, para.characterAttributes);
-                styleIndex++;
-            }
-        }
-    } catch (err) {
-        // Skip if error occurs
-    }
+				applyCharacterAttributes(style, para.characterAttributes);
+				styleIndex++;
+			}
+		}
+	} catch (err) {
+		// Skip if error occurs
+	}
 }
 
 // ============================================================================
@@ -214,19 +220,19 @@ function applyParagraphStyles(textFrame, styles) {
  * @returns {Object} Copy of attributes
  */
 function copyCharacterAttributes(attrs) {
-    var copy = {};
+	var copy = {};
 
-    for (var key in attrs) {
-        if (attrs.hasOwnProperty(key)) {
-            try {
-                copy[key] = attrs[key];
-            } catch (err) {
-                // Skip properties that can't be read
-            }
-        }
-    }
+	for (var key in attrs) {
+		if (attrs.hasOwnProperty(key)) {
+			try {
+				copy[key] = attrs[key];
+			} catch (err) {
+				// Skip properties that can't be read
+			}
+		}
+	}
 
-    return copy;
+	return copy;
 }
 
 /**
@@ -235,22 +241,22 @@ function copyCharacterAttributes(attrs) {
  * @param {CharacterAttributes} targetAttrs - Target attributes to modify
  */
 function applyCharacterAttributes(sourceAttrs, targetAttrs) {
-    for (var key in sourceAttrs) {
-        try {
-            // Special case: Fix Illustrator bug with empty stroke color
-            if (key === 'strokeWeight') {
-                var strokeColor = sourceAttrs.strokeColor;
-                if (strokeColor && strokeColor.typename === 'NoColor') {
-                    targetAttrs.strokeWeight = 0;
-                    continue;
-                }
-            }
+	for (var key in sourceAttrs) {
+		try {
+			// Special case: Fix Illustrator bug with empty stroke color
+			if (key === "strokeWeight") {
+				var strokeColor = sourceAttrs.strokeColor;
+				if (strokeColor && strokeColor.typename === "NoColor") {
+					targetAttrs.strokeWeight = 0;
+					continue;
+				}
+			}
 
-            targetAttrs[key] = sourceAttrs[key];
-        } catch (err) {
-            // Skip properties that can't be set
-        }
-    }
+			targetAttrs[key] = sourceAttrs[key];
+		} catch (err) {
+			// Skip properties that can't be set
+		}
+	}
 }
 
 // ============================================================================
@@ -258,13 +264,13 @@ function applyCharacterAttributes(sourceAttrs, targetAttrs) {
 // ============================================================================
 
 if (!AIS.Document.hasDocument()) {
-    alert('No document\nOpen a document and try again');
+	alert("No document\nOpen a document and try again");
 } else if (!AIS.Document.hasSelection()) {
-    alert('No selection\nSelect at least one text frame and try again');
+	alert("No selection\nSelect at least one text frame and try again");
 } else {
-    try {
-        main();
-    } catch (e) {
-        AIS.Error.show('Script error', e);
-    }
+	try {
+		main();
+	} catch (e) {
+		AIS.Error.show("Script error", e);
+	}
 }

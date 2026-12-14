@@ -25,6 +25,7 @@ The Print category is designated for scripts that handle professional print prod
 **Reason for Deferral:** Requires external library refactoring
 
 **Dependencies:**
+
 - External library: `../.lib/core.js`
 - Custom Dialog class
 - Custom FilePicker class
@@ -33,17 +34,19 @@ The Print category is designated for scripts that handle professional print prod
 **Status:** Deferred to future round requiring library integration work
 
 **What It Does (Original):**
+
 - Section-sewn imposition layout
 - Multi-page booklet arrangement
 - Professional binding preparation
 - Page order calculation for folding
 
 **Re-Implementation Requirements:**
+
 1. Port external library functions to AIS framework
-2. Rebuild Dialog class with AIS.UI (or ScriptUI)
-3. Rebuild FilePicker with ExtendScript File/Folder objects
-4. Preserve imposition calculation logic
-5. Test with various page counts and fold patterns
+1. Rebuild Dialog class with AIS.UI (or ScriptUI)
+1. Rebuild FilePicker with ExtendScript File/Folder objects
+1. Preserve imposition calculation logic
+1. Test with various page counts and fold patterns
 
 ## Print Production Concepts
 
@@ -56,6 +59,7 @@ The Print category is designated for scripts that handle professional print prod
 - **Benefits:** Cost savings, proper binding, professional workflows
 
 **Example:**
+
 ```
 8-page booklet on 2 sheets:
 Sheet 1: [8][1] | [2][7]
@@ -76,6 +80,7 @@ After folding and binding → Pages 1-8 in correct order
 ## Related Scripts
 
 ### Existing Trapping Script
+
 - **Strokes/MakeTrappingStroke.jsx** - Create trapping strokes for print (completed)
 
 See: `Strokes/README.md` for detailed print trapping documentation
@@ -83,6 +88,7 @@ See: `Strokes/README.md` for detailed print trapping documentation
 ## Future Print Scripts
 
 **Planned Implementations:**
+
 - Impose Saddle-Stitch (8-up, 16-up layouts)
 - Add Trim Marks (crop marks, bleed marks)
 - Make Trapping Stroke (completed in Strokes/)
@@ -94,23 +100,26 @@ See: `Strokes/README.md` for detailed print trapping documentation
 ## Print Production Resources
 
 ### Industry Standards
+
 - **ISO 12647:** Process control for offset printing
 - **PDF/X:** PDF standards for graphic content exchange
 - **CGATS:** Color specifications and tolerances
 
 ### Adobe Resources
+
 - Illustrator Help: "Printing"
 - Technical Guides: Trapping, Color Management
 - PDF Specifications: Export for print
 
 ### Professional Workflows
+
 1. **Color Mode:** Convert RGB → CMYK for offset printing
-2. **Bleed:** Extend artwork 3mm beyond trim
-3. **Safe Zone:** Keep text 5mm inside trim
-4. **Trapping:** Use MakeTrappingStroke.jsx (0.25-0.3mm)
-5. **Resolution:** 300 DPI minimum for raster effects
-6. **Fonts:** Outline text or embed fonts
-7. **PDF/X-4:** Export with proper color profiles
+1. **Bleed:** Extend artwork 3mm beyond trim
+1. **Safe Zone:** Keep text 5mm inside trim
+1. **Trapping:** Use MakeTrappingStroke.jsx (0.25-0.3mm)
+1. **Resolution:** 300 DPI minimum for raster effects
+1. **Fonts:** Outline text or embed fonts
+1. **PDF/X-4:** Export with proper color profiles
 
 ## Modernization Status
 
@@ -129,6 +138,7 @@ See: `Strokes/README.md` for detailed print trapping documentation
 ## Requirements
 
 **When Scripts Are Implemented:**
+
 - **Illustrator Version:** CC 2019+ (ExtendScript ES3)
 - **Platform:** macOS and Windows
 - **Document:** Required with multiple artboards
@@ -139,10 +149,10 @@ See: `Strokes/README.md` for detailed print trapping documentation
 If you have print production scripts or improvements to contribute:
 
 1. Review `CONTRIBUTING.md` for coding standards
-2. Follow AIS framework integration guidelines
-3. Ensure ES3 compliance (no ES6+ syntax)
-4. Test with various page counts and imposition layouts
-5. Document print production workflows
+1. Follow AIS framework integration guidelines
+1. Ensure ES3 compliance (no ES6+ syntax)
+1. Test with various page counts and imposition layouts
+1. Document print production workflows
 
 ## See Also
 
@@ -158,12 +168,14 @@ This category exists as a structural placeholder for future print production scr
 
 **Priority:**
 Print production scripts are Quality 4 (very useful) but require significant refactoring effort. They will be implemented when:
+
 1. External library functions are ported to AIS framework
-2. Complex UI components are rebuilt
-3. Dedicated development session can be allocated
+1. Complex UI components are rebuilt
+1. Dedicated development session can be allocated
 
 **Alternatives:**
 For immediate print production needs:
+
 - Use Adobe Illustrator's built-in print features (File → Print)
 - Third-party imposition tools (Quite Imposing, Imposition Studio)
 - Pre-flight plugins (Markzware FlightCheck, Enfocus PitStop)

@@ -2,7 +2,7 @@
 
 **Purpose:** Scripts for creating, resizing, organizing, and managing artboards in Adobe Illustrator.
 
----
+______________________________________________________________________
 
 ## Production Scripts
 
@@ -11,6 +11,7 @@
 **Description:** Create rectangle shapes matching artboard bounds for design reference or export masks.
 
 **Features:**
+
 - Generate rectangles for current or all artboards
 - Optional stroke/fill customization
 - Place on dedicated layer for organization
@@ -18,13 +19,14 @@
 
 **Usage:** Select artboard → Run script → Rectangles created matching artboard bounds
 
----
+______________________________________________________________________
 
 ### AddMargins.jsx (600 lines)
 
 **Description:** Add customizable margins to artboards with visual guides and measurement display.
 
 **Features:**
+
 - Individual or uniform margin settings (top, bottom, left, right)
 - Visual margin guides (removable)
 - Multiple units supported (mm, pt, px, in)
@@ -33,18 +35,20 @@
 - Settings persistence
 
 **Usage:**
+
 1. Select artboard(s)
-2. Run script
-3. Set margin values
-4. Preview changes
-5. Apply to resize artboards inward with margins
+1. Run script
+1. Set margin values
+1. Preview changes
+1. Apply to resize artboards inward with margins
 
 **Common Workflows:**
+
 - **Print margins:** All artboards → 5mm uniform margin → Apply
 - **Custom margins:** Individual artboard → Top: 10mm, Bottom: 15mm, Sides: 5mm
 - **Safe zones:** Create margin guides for layout constraints
 
----
+______________________________________________________________________
 
 ## LAScripts Framework Scripts (Phase 5 - Requires Reimplementation)
 
@@ -57,7 +61,7 @@ The following scripts are placeholders from the LAScripts framework migration an
 
 **Status:** Scheduled for Phase 5 modernization (requires LAScripts framework replacement)
 
----
+______________________________________________________________________
 
 ## Requirements
 
@@ -68,22 +72,25 @@ The following scripts are placeholders from the LAScripts framework migration an
 ## Common Workflows
 
 **Print Template Setup:**
+
 1. Create artboards for print sizes
-2. Run AddMargins.jsx to add 5mm safety margins
-3. Use AddArtboardRects.jsx to create trim marks
+1. Run AddMargins.jsx to add 5mm safety margins
+1. Use AddArtboardRects.jsx to create trim marks
 
 **Export Preparation:**
+
 1. Resize artboards with AddMargins.jsx
-2. Create export masks with AddArtboardRects.jsx
-3. Place artwork within margin guides
+1. Create export masks with AddArtboardRects.jsx
+1. Place artwork within margin guides
 
 **Batch Organization:**
-1. Select multiple artboards
-2. Apply uniform margins
-3. Generate reference rectangles
-4. Lock margin guide layer
 
----
+1. Select multiple artboards
+1. Apply uniform margins
+1. Generate reference rectangles
+1. Lock margin guide layer
+
+______________________________________________________________________
 
 ## Tips
 
@@ -95,11 +102,12 @@ The following scripts are placeholders from the LAScripts framework migration an
 ## Upcoming Scripts (Phase 5)
 
 When LAScripts framework is reimplemented, additional artboard tools will include:
+
 - Programmatic artboard sizing
 - Smart artboard creation from selection
 - Advanced cropping and alignment tools
 - Artboard distribution and spacing utilities
 
----
+______________________________________________________________________
 
 **License:** Apache 2.0 | See individual script headers

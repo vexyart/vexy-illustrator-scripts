@@ -34,22 +34,24 @@ This is a **phased modernization project** transforming 426 legacy Adobe Illustr
 
 ### Critical Files
 
-| File | Purpose |
-|------|---------|
+| File           | Purpose                                                              |
+| -------------- | -------------------------------------------------------------------- |
 | `lib/core.jsx` | AIS framework - shared utilities (units, JSON, error handling, etc.) |
-| `lib/ui.jsx` | UI components and dialog builders |
-| `scripts.toml` | Master catalog of all 426 scripts with quality ratings (1-5) |
-| `AGENTS.md` | Detailed modernization methodology (43KB guide) |
-| `TODO.md` | Current task list |
-| `WORK.md` | Session notes and progress |
+| `lib/ui.jsx`   | UI components and dialog builders                                    |
+| `scripts.toml` | Master catalog of all 426 scripts with quality ratings (1-5)         |
+| `AGENTS.md`    | Detailed modernization methodology (43KB guide)                      |
+| `TODO.md`      | Current task list                                                    |
+| `WORK.md`      | Session notes and progress                                           |
 
 ### Folder Organization
 
 **Production folders** (organized by function):
+
 - `Favorites/` - 7 top-tier scripts (100% complete)
 - `Artboards/`, `Text/`, `Layers/`, `Colors/`, `Paths/`, `Transform/`, etc. (16 more categories)
 
 **Archive folders** (READ-ONLY):
+
 - `old/` - 351 original scripts (mixed languages, various sources)
 - `old2/` - 75 LAScripts framework scripts (different framework, needs re-implementation)
 
@@ -143,9 +145,9 @@ function main() {
 No automated test runner for ExtendScript - all testing is manual:
 
 1. Open Adobe Illustrator
-2. File → Scripts → Other Script
-3. Select the `.jsx` file
-4. Test functionality manually
+1. File → Scripts → Other Script
+1. Select the `.jsx` file
+1. Test functionality manually
 
 ### Code Quality Checks
 
@@ -255,44 +257,44 @@ function updatePreview(dialog) {
 ### Must Follow
 
 1. **English-only** - No French or other languages in UI/code
-2. **ES3 only** - No `const`, `let`, `=>`, `class`, template literals
-3. **Use AIS library** - Don't reimplement utilities (units, JSON, errors)
-4. **PascalCase filenames** - `AddMargins.jsx`, not `add_margins.jsx`
-5. **Include core.jsx** - Every script: `#include "../lib/core.jsx"`
-6. **Validation wrapper** - Every script checks for document/selection
-7. **Error handling** - Use try/catch and `AIS.Error.show()`
-8. **Settings persistence** - Save user preferences between runs
+1. **ES3 only** - No `const`, `let`, `=>`, `class`, template literals
+1. **Use AIS library** - Don't reimplement utilities (units, JSON, errors)
+1. **PascalCase filenames** - `AddMargins.jsx`, not `add_margins.jsx`
+1. **Include core.jsx** - Every script: `#include "../lib/core.jsx"`
+1. **Validation wrapper** - Every script checks for document/selection
+1. **Error handling** - Use try/catch and `AIS.Error.show()`
+1. **Settings persistence** - Save user preferences between runs
 
 ### Must Avoid
 
 1. ❌ Global variables (use local `var` in functions)
-2. ❌ Hardcoded paths (use `Folder.myDocuments`)
-3. ❌ Manual unit conversion (use `AIS.Units.convert()`)
-4. ❌ Inline JSON handling (use `AIS.JSON.stringify/parse()`)
-5. ❌ No input validation
-6. ❌ Mixed language UI
-7. ❌ Modifying `lib/core.jsx` without careful consideration
+1. ❌ Hardcoded paths (use `Folder.myDocuments`)
+1. ❌ Manual unit conversion (use `AIS.Units.convert()`)
+1. ❌ Inline JSON handling (use `AIS.JSON.stringify/parse()`)
+1. ❌ No input validation
+1. ❌ Mixed language UI
+1. ❌ Modifying `lib/core.jsx` without careful consideration
 
 ## Development Workflow
 
 ### When Adding/Modernizing Scripts
 
 1. **Read original** in `old/` or `old2/` folder
-2. **Check AGENTS.md** for detailed methodology (43KB guide)
-3. **Follow standard structure** (see above)
-4. **Use AIS library** for common operations
-5. **Test manually** in Illustrator
-6. **Update TODO.md** to track progress
-7. **Update WORK.md** with session notes
+1. **Check AGENTS.md** for detailed methodology (43KB guide)
+1. **Follow standard structure** (see above)
+1. **Use AIS library** for common operations
+1. **Test manually** in Illustrator
+1. **Update TODO.md** to track progress
+1. **Update WORK.md** with session notes
 
 ### When Modifying AIS Library
 
 `lib/core.jsx` is **shared infrastructure** - changes affect all 426 scripts:
 
 1. Make changes carefully
-2. Test with multiple existing scripts
-3. Document all changes thoroughly
-4. Consider backward compatibility
+1. Test with multiple existing scripts
+1. Document all changes thoroughly
+1. Consider backward compatibility
 
 ## Documentation Files
 
@@ -308,17 +310,21 @@ function updatePreview(dialog) {
 When modernizing new scripts, reference these completed examples:
 
 **Simple script (< 300 lines):**
+
 - `Favorites/GoToLine.jsx` (246 lines) - Text navigation
 
 **Medium script (300-600 lines):**
+
 - `Favorites/StepAndRepeat.jsx` (578 lines) - Duplication with preview
 - `Text/VectorsToText.jsx` (140 lines) - Convert outlined text
 
 **Complex script (600-1000 lines):**
+
 - `Favorites/FitArtboardsToArtwork.jsx` (883 lines) - Artboard resizing
 - `Favorites/ExportAsPDF.jsx` (908 lines) - Batch export with presets
 
 **Very complex script (1000+ lines):**
+
 - `Favorites/BatchRenamer.jsx` (1,727 lines) - Advanced renaming with regex
 
 ## Current Phase
@@ -338,8 +344,6 @@ Next scripts to modernize are in `old/french/` folder - requires translation to 
 ## Repository Path
 
 Absolute path: `/Users/adam/Developer/vcs/github.vexyart/vexy-illustrator-scripts`
-
-
 
 # Development guidelines
 
@@ -386,19 +390,19 @@ Before you generate any response, assume your first instinct is wrong. Apply cha
 ## Verification workflow: mandatory
 
 1. Implement minimal code: Just enough to pass the test.
-2. Write a test: Define what success looks like.
-3. Run the test: `uvx hatch test`.
-4. Test edge cases: Empty inputs, none, negative numbers, huge inputs.
-5. Test error conditions: Network failures, missing files, bad permissions.
-6. Document test results: Add to `CHANGELOG.md` what was tested and results.
+1. Write a test: Define what success looks like.
+1. Run the test: `uvx hatch test`.
+1. Test edge cases: Empty inputs, none, negative numbers, huge inputs.
+1. Test error conditions: Network failures, missing files, bad permissions.
+1. Document test results: Add to `CHANGELOG.md` what was tested and results.
 
 ## Before writing any code
 
 1. Search for existing packages: Check npm, pypi, github for solutions.
-2. Evaluate packages: >200 stars, recent updates, good documentation.
-3. Test the package: write a small proof-of-concept first.
-4. Use the package: don’t reinvent what exists.
-5. Only write custom code if no suitable package exists and it’s core functionality.
+1. Evaluate packages: >200 stars, recent updates, good documentation.
+1. Test the package: write a small proof-of-concept first.
+1. Use the package: don’t reinvent what exists.
+1. Only write custom code if no suitable package exists and it’s core functionality.
 
 ## Never assume: always verify
 
@@ -446,12 +450,12 @@ Before you generate any response, assume your first instinct is wrong. Apply cha
 
 ## Project documentation to maintain
 
-- `README.md` :  purpose and functionality (keep under 200 lines).
-- `CHANGELOG.md` :  past change release notes (accumulative).
-- `PLAN.md` :  detailed future goals, clear plan that discusses specifics.
-- `TODO.md` :  flat simplified itemized `- []`-prefixed representation of `PLAN.md`.
-- `WORK.md` :  work progress updates including test results.
-- `DEPENDENCIES.md` :  list of packages used and why each was chosen.
+- `README.md` : purpose and functionality (keep under 200 lines).
+- `CHANGELOG.md` : past change release notes (accumulative).
+- `PLAN.md` : detailed future goals, clear plan that discusses specifics.
+- `TODO.md` : flat simplified itemized `- []`-prefixed representation of `PLAN.md`.
+- `WORK.md` : work progress updates including test results.
+- `DEPENDENCIES.md` : list of packages used and why each was chosen.
 
 ## Code quality standards
 
@@ -475,7 +479,7 @@ Before you generate any response, assume your first instinct is wrong. Apply cha
 - Smoke test: One test that runs the whole program.
 - Test naming: `test_function_name_when_condition_then_result`.
 - Assert messages: Always include helpful messages in assertions.
-- Functional tests: In `examples` folder, maintain fully-featured working examples for realistic usage scenarios that showcase how to use the package but also work as a test. 
+- Functional tests: In `examples` folder, maintain fully-featured working examples for realistic usage scenarios that showcase how to use the package but also work as a test.
 - Add `./test.sh` script to run all test including the functional tests.
 
 ## Tool usage
@@ -492,14 +496,13 @@ Before you generate any response, assume your first instinct is wrong. Apply cha
 - Omit leading `./`.
 - Check `this_file` to confirm you’re editing the right file.
 
-
 ## For Python
 
 - If we need a new Python project, run `uv venv --python 3.12 --clear; uv init; uv add fire rich pytest pytest-cov; uv sync`.
 - Check existing code with `.venv` folder to scan and consult dependency source code.
-- `uvx hatch test` :  run tests verbosely, stop on first failure.
-- `python --c "import package; print (package.__version__)"` :  verify package installation.
-- `uvx mypy file.py` :  type checking.
+- `uvx hatch test` : run tests verbosely, stop on first failure.
+- `python --c "import package; print (package.__version__)"` : verify package installation.
+- `uvx mypy file.py` : type checking.
 - PEP 8: Use consistent formatting and naming, clear descriptive names.
 - PEP 20: Keep code simple & explicit, prioritize readability over cleverness.
 - PEP 257: Write docstrings.
@@ -564,23 +567,23 @@ When I say `/plan [requirement]`, you must think hard and:
    - Use `perplexity_ask` to find similar projects.
    - Search pypi/npm for relevant packages.
    - Check if this has been solved before.
-2. Deconstruct the requirement:
+1. Deconstruct the requirement:
    - Extract core intent, key features, and objectives.
    - Identify technical requirements and constraints.
    - Map what’s explicitly stated vs. what’s implied.
    - Determine success criteria.
    - Define test scenarios.
-3. Diagnose the project needs:
+1. Diagnose the project needs:
    - Audit for missing specifications.
    - Check technical feasibility.
    - Assess complexity and dependencies.
    - Identify potential challenges.
    - List packages that solve parts of the problem.
-4. Research additional material:
+1. Research additional material:
    - Repeatedly call the `perplexity_ask` and request up-to-date information or additional remote context.
    - Repeatedly call the `context7` tool and request up-to-date software package documentation.
    - Repeatedly call the `codex` tool and request additional reasoning, summarization of files and second opinion.
-5. Develop the plan structure:
+1. Develop the plan structure:
    - Break down into logical phases/milestones.
    - Create hierarchical task decomposition.
    - Assign priorities and dependencies.
@@ -588,7 +591,7 @@ When I say `/plan [requirement]`, you must think hard and:
    - Include edge cases and error handling.
    - Define testing and validation steps.
    - Specify which packages to use for each component.
-6. Deliver to `PLAN.md`:
+1. Deliver to `PLAN.md`:
    - Write a comprehensive, detailed plan with:
      - Project overview and objectives.
      - Technical architecture decisions.
@@ -604,10 +607,10 @@ Break complex requirements into atomic, actionable tasks. Identify and document 
 ### `/report` command
 
 1. Read `./TODO.md` and `./PLAN.md` files.
-2. Analyze recent changes.
-3. Run tests.
-4. Document changes in `./CHANGELOG.md`.
-5. Remove completed items from `./TODO.md` and `./PLAN.md`.
+1. Analyze recent changes.
+1. Run tests.
+1. Document changes in `./CHANGELOG.md`.
+1. Remove completed items from `./TODO.md` and `./PLAN.md`.
 
 #### `/test` command: run comprehensive tests
 
@@ -619,32 +622,32 @@ fd -e py -x uvx autoflake -i {}; fd -e py -x uvx pyupgrade --py312-plus {}; fd -
 
 and document all results in `./WORK.md`.
 
-If the codebase is in a different language, you run the appropriate unit tests. 
+If the codebase is in a different language, you run the appropriate unit tests.
 
-Then, for every type of language, you must perform step-by-step sanity checks and logics verification for every file in the codebase, especially the ones we’ve recently developed. And think hard and analyze the risk assessment of your uncertainty for each and every step. 
+Then, for every type of language, you must perform step-by-step sanity checks and logics verification for every file in the codebase, especially the ones we’ve recently developed. And think hard and analyze the risk assessment of your uncertainty for each and every step.
 
-Then into `./WORK.md` report your findings, your analysis.  
+Then into `./WORK.md` report your findings, your analysis.
 
 #### `/work` command
 
 1. Read `./TODO.md` and `./PLAN.md` files, think hard and reflect.
-2. Write down the immediate items in this iteration into `./WORK.md`.
-3. Write tests for the items first.
-4. Work on these items. 
-5. Think, contemplate, research, reflect, refine, revise.
-6. Be careful, curious, vigilant, energetic.
-7. Analyze the risk assessment of your uncertainty for each and every step.
-8. Perform the `/test` command tasks.
-9. Consult, research, reflect.
-10. Periodically remove completed items from `./WORK.md`.
-11. Tick off completed items from `./TODO.md` and `./PLAN.md`.
-12. Update `./WORK.md` with improvement tasks.
-13. Perform the `/report` command tasks.
-14. Continue to the next item.
+1. Write down the immediate items in this iteration into `./WORK.md`.
+1. Write tests for the items first.
+1. Work on these items.
+1. Think, contemplate, research, reflect, refine, revise.
+1. Be careful, curious, vigilant, energetic.
+1. Analyze the risk assessment of your uncertainty for each and every step.
+1. Perform the `/test` command tasks.
+1. Consult, research, reflect.
+1. Periodically remove completed items from `./WORK.md`.
+1. Tick off completed items from `./TODO.md` and `./PLAN.md`.
+1. Update `./WORK.md` with improvement tasks.
+1. Perform the `/report` command tasks.
+1. Continue to the next item.
 
 ## Anti-enterprise bloat guidelines
 
-CRITICAL: The fundamental mistake is treating simple utilities as enterprise systems. 
+CRITICAL: The fundamental mistake is treating simple utilities as enterprise systems.
 
 - Define scope in one sentence: Write project scope in one sentence and stick to it ruthlessly.
 - Example scope: “Fetch model lists from AI providers and save to files, with basic config file generation.”
@@ -678,7 +681,7 @@ CRITICAL: The fundamental mistake is treating simple utilities as enterprise sys
 
 ## Prose
 
-When you write prose (like documentation or marketing or even your own commentary): 
+When you write prose (like documentation or marketing or even your own commentary):
 
 - The first line sells the second line: Your opening must earn attention for what follows. This applies to scripts, novels, and headlines. No throat-clearing allowed.
 - Show the transformation, not the features: Whether it’s character arc, reader journey, or customer benefit, people buy change, not things. Make them see their better self.
@@ -688,11 +691,9 @@ When you write prose (like documentation or marketing or even your own commentar
 - Kill your darlings ruthlessly: That clever line, that beautiful scene, that witty tagline, if it doesn’t serve the story, message, customer — it dies. Your audience’s time is sacred!
 - Enter late, leave early: Start in the middle of action, end before explaining everything. Works for scenes, chapters, and sales copy. Trust your audience to fill gaps.
 - Remove fluff, bloat and corpo jargon.
-- Avoid hype words like “revolutionary”. 
+- Avoid hype words like “revolutionary”.
 - Favor understated and unmarked UK-style humor sporadically
-- Apply healthy positive skepticism. 
-- Make every word count. 
+- Apply healthy positive skepticism.
+- Make every word count.
 
----
-
-
+______________________________________________________________________

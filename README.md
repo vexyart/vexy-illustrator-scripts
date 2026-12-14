@@ -28,9 +28,9 @@ Then run any script from **File -> Scripts**, or **File -> Scripts -> Other Scri
 ## Run a script
 
 1. Open a document.
-2. Select objects, if the script works on a selection.
-3. **File -> Scripts -> [name]**.
-4. Set options in the dialog and click OK.
+1. Select objects, if the script works on a selection.
+1. **File -> Scripts -> [name]**.
+1. Set options in the dialog and click OK.
 
 Actions are undoable with Cmd/Ctrl+Z, so experiment freely.
 
@@ -38,32 +38,32 @@ Actions are undoable with Cmd/Ctrl+Z, so experiment freely.
 
 Seven scripts earn their keep on almost any project:
 
-| Script | What it does |
-| --- | --- |
-| **Batch Renamer** | Rename artboards, layers, and objects with placeholders, regex, and case conversion. Live preview. |
-| **Export as PDF** | Batch-export artboards to individual PDFs with reusable presets. |
-| **Fit Artboards to Artwork** | Resize every artboard to hug its content, with a margin you choose. |
-| **Color Blind Simulator** | Preview a design through eight kinds of colour-vision deficiency. |
-| **Contrast Checker** | Test colour pairs against WCAG AA/AAA and fix the ones that fail. |
-| **Step and Repeat** | Duplicate objects across a grid or a circle with exact spacing. |
-| **Go to Line in Text** | Jump to a line number inside a large text frame. |
+| Script                       | What it does                                                                                       |
+| ---------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Batch Renamer**            | Rename artboards, layers, and objects with placeholders, regex, and case conversion. Live preview. |
+| **Export as PDF**            | Batch-export artboards to individual PDFs with reusable presets.                                   |
+| **Fit Artboards to Artwork** | Resize every artboard to hug its content, with a margin you choose.                                |
+| **Color Blind Simulator**    | Preview a design through eight kinds of colour-vision deficiency.                                  |
+| **Contrast Checker**         | Test colour pairs against WCAG AA/AAA and fix the ones that fail.                                  |
+| **Step and Repeat**          | Duplicate objects across a grid or a circle with exact spacing.                                    |
+| **Go to Line in Text**       | Jump to a line number inside a large text frame.                                                   |
 
 ## The rest
 
 209 scripts across 18 categories. Each category folder has its own README.
 
-| Category | Scripts | Category | Scripts |
-| --- | ---: | --- | ---: |
-| Utilities | 59 | Layers | 8 |
-| Transform | 22 | Documents | 7 |
-| Colors | 18 | Favorites | 7 |
-| Text | 15 | Selection | 7 |
-| Guides | 14 | Measurement | 6 |
-| Paths | 13 | Effects | 3 |
-| Varia | 13 | Export | 2 |
-| Artboards | 12 | Preferences | 1 |
-| — | — | Replace | 1 |
-| — | — | Strokes | 1 |
+| Category  | Scripts | Category    | Scripts |
+| --------- | ------: | ----------- | ------: |
+| Utilities |      59 | Layers      |       8 |
+| Transform |      22 | Documents   |       7 |
+| Colors    |      18 | Favorites   |       7 |
+| Text      |      15 | Selection   |       7 |
+| Guides    |      14 | Measurement |       6 |
+| Paths     |      13 | Effects     |       3 |
+| Varia     |      13 | Export      |       2 |
+| Artboards |      12 | Preferences |       1 |
+| —         |       — | Replace     |       1 |
+| —         |       — | Strokes     |       1 |
 
 Browse them under [`src/`](src/), or read the full index in [DOCS.md](DOCS.md).
 
@@ -121,7 +121,7 @@ Apache License 2.0 — see [LICENSE](LICENSE). Copyright Fontlab Ltd.
 
 These scripts stand on work by Christian Condamine, Sergey Osokin, the LAScripts framework, and many community authors. Each has been translated to English, refactored onto the AIS framework, and given modern error handling and settings persistence.
 
----
+______________________________________________________________________
 
 - **Website:** <https://www.vexy.art/>
 - **Issues:** <https://github.com/vexyart/vexy-illustrator-scripts/issues>

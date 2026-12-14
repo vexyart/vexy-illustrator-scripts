@@ -2,7 +2,7 @@
 
 **Purpose:** Scripts for measuring, dimensioning, and annotating technical drawings and designs in Adobe Illustrator.
 
----
+______________________________________________________________________
 
 ## Production Scripts
 
@@ -11,6 +11,7 @@
 **Description:** Add dimension annotations to photos and artwork with customizable arrow styles, units, and precision.
 
 **Features:**
+
 - Dimension line creation with automatic measurement
 - 4 measurement types:
   - **Horizontal:** Measure width between two points
@@ -46,19 +47,21 @@
 - Settings persistence
 
 **Usage:**
+
 1. Select objects or points to measure
-2. Run script
-3. Choose measurement type (horizontal, vertical, linear, aligned)
-4. Click two points to define dimension
-5. Adjust settings in dialog:
+1. Run script
+1. Choose measurement type (horizontal, vertical, linear, aligned)
+1. Click two points to define dimension
+1. Adjust settings in dialog:
    - Arrow style
    - Units and precision
    - Text formatting
    - Visual appearance
-6. Click "Create" to add dimension annotation
-7. Repeat for additional measurements
+1. Click "Create" to add dimension annotation
+1. Repeat for additional measurements
 
 **Common Workflows:**
+
 - **Technical drawings:** Linear dimensions → Architectural arrows → mm units → 1 decimal
 - **Product photography:** Horizontal/vertical → Simple arrows → cm units → 0 decimals
 - **Web design mockups:** Pixels → Clean lines → No decimals → Color-coded by type
@@ -66,38 +69,43 @@
 - **Packaging designs:** Aligned dimensions → Extension lines → mm → Assembly instructions
 
 **Measurement Types Explained:**
+
 - **Horizontal:** Always measures X-axis distance (ignores Y)
 - **Vertical:** Always measures Y-axis distance (ignores X)
 - **Linear:** Direct point-to-point distance (diagonal OK)
 - **Aligned:** Follows object edges or alignment guides
 
 **Arrow Styles:**
+
 - **Standard:** Classic arrows (general purpose)
 - **Architectural:** Open arrows, 45° angle (building plans)
 - **Mechanical:** Filled arrows, perpendicular (engineering)
 - **Simple:** Plain lines (minimal, clean look)
 - **Dots:** Circular endpoints (modern, simplified)
 
----
+______________________________________________________________________
 
 ## Related Scripts
 
 **Measurement tools in other categories:**
+
 - None currently in production
 
 **Planned measurement scripts (Phase 4 - Quality 4):**
+
 - Measure Distance (point-to-point quick measurement)
 - Show Dimensions (automatic dimension detection)
 - Object Area (calculate and display area)
 - Path Length (measure path/curve length)
 
 **Workflow Integration:**
-1. Create artwork or import photo
-2. Use PhotoDimensionTool to add measurements
-3. Use BatchRenamer (Favorites) to organize dimension layers
-4. Use ExportWithDPI (Export) or ExportAsPDF (Favorites) for output
 
----
+1. Create artwork or import photo
+1. Use PhotoDimensionTool to add measurements
+1. Use BatchRenamer (Favorites) to organize dimension layers
+1. Use ExportWithDPI (Export) or ExportAsPDF (Favorites) for output
+
+______________________________________________________________________
 
 ## Requirements
 
@@ -120,6 +128,7 @@
 ## Best Practices
 
 **Technical Drawings:**
+
 - Use architectural or mechanical arrow styles
 - 1-2 decimal places precision
 - Millimeters or inches (depending on region)
@@ -128,6 +137,7 @@
 - Extension lines for offset dimensions
 
 **Product Photography:**
+
 - Simple or dot arrow styles
 - 0-1 decimal places
 - Centimeters or inches (customer-friendly)
@@ -136,6 +146,7 @@
 - Clear, readable font (minimum 10pt)
 
 **Web/UI Mockups:**
+
 - Pixels as units
 - 0 decimal places
 - Simple lines or no arrows
@@ -143,7 +154,7 @@
 - Color-coded by element type
 - Small font (8-10pt)
 
----
+______________________________________________________________________
 
 ## Future Enhancements (Potential)
 
@@ -158,6 +169,6 @@
 - Real-time updates when objects move
 - Batch dimensioning for multiple objects
 
----
+______________________________________________________________________
 
 **License:** Apache 2.0 | See script header for details

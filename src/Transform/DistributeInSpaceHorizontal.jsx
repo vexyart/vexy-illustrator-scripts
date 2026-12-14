@@ -17,148 +17,153 @@
  * @license MIT
  */
 
-
-
-
 //@target illustrator
-var c=File(Folder.myDocuments+"/Adobe Scripts/vexy-ville.ini");if(c.exists){c.open('r');var p=c.read();c.close();var l=File(p+".lib/core.jsx");if(l.exists)$.evalFile(l.fsName);}
-app.preferences.setBooleanPreference('ShowExternalJSXWarning', false);
+var c = File(Folder.myDocuments + "/Adobe Scripts/vexy-ville.ini");
+if (c.exists) {
+	c.open("r");
+	var p = c.read();
+	c.close();
+	var l = File(p + ".lib/core.jsx");
+	if (l.exists) $.evalFile(l.fsName);
+}
+app.preferences.setBooleanPreference("ShowExternalJSXWarning", false);
 
 // ============================================================================
 // MAIN FUNCTION
 // ============================================================================
 function main() {
-    try {
-        var items = app.activeDocument.selection;
+	try {
+		var items = app.activeDocument.selection;
 
-        if (items.length < 3) {
-            alert('Not enough objects\nSelect at least 3 objects to distribute');
-            return;
-        }
+		if (items.length < 3) {
+			alert("Not enough objects\nSelect at least 3 objects to distribute");
+			return;
+		}
 
-        var baseItems = getBaseItems(items);
-        var targetItems = getTargetItems(items, baseItems);
+		var baseItems = getBaseItems(items);
+		var targetItems = getTargetItems(items, baseItems);
 
-        if (targetItems.length === 0) {
-            alert('No objects to distribute\nObjects must be between leftmost and rightmost items');
-            return;
-        }
+		if (targetItems.length === 0) {
+			alert(
+				"No objects to distribute\nObjects must be between leftmost and rightmost items",
+			);
+			return;
+		}
 
-        distributeHorizontally(targetItems, baseItems);
-        app.redraw();
-
-    } catch (e) {
-        AIS.Error.show('Horizontal distribution failed', e);
-    }
+		distributeHorizontally(targetItems, baseItems);
+		app.redraw();
+	} catch (e) {
+		AIS.Error.show("Horizontal distribution failed", e);
+	}
 }
 
 // ============================================================================
 // CORE LOGIC
 // ============================================================================
 function distributeHorizontally(targetItems, baseItems) {
-    var leftBounds = getBounds(baseItems.left);
-    var space = calculateSpace(baseItems);
-    var distribution = space / (targetItems.length + 1);
+	var leftBounds = getBounds(baseItems.left);
+	var space = calculateSpace(baseItems);
+	var distribution = space / (targetItems.length + 1);
 
-    for (var i = 0; i < targetItems.length; i++) {
-        var item = targetItems[i];
-        var newPosition = leftBounds.right + distribution * (i + 1);
-        var distance = calculateDistance(item, newPosition);
-        item.translate(distance, 0);
-    }
+	for (var i = 0; i < targetItems.length; i++) {
+		var item = targetItems[i];
+		var newPosition = leftBounds.right + distribution * (i + 1);
+		var distance = calculateDistance(item, newPosition);
+		item.translate(distance, 0);
+	}
 }
 
 function calculateDistance(item, targetPosition) {
-    var width = getEffectiveWidth(item);
-    var bounds = getBounds(item);
-    var currentRefPoint = bounds.left + width;
-    return targetPosition - currentRefPoint;
+	var width = getEffectiveWidth(item);
+	var bounds = getBounds(item);
+	var currentRefPoint = bounds.left + width;
+	return targetPosition - currentRefPoint;
 }
 
 function getEffectiveWidth(item) {
-    var pref = app.preferences;
-    var point = pref.getIntegerPreference('plugin/Transform/AnchorPoint');
-    var bounds = getBounds(item);
-    var width = bounds.right - bounds.left;
+	var pref = app.preferences;
+	var point = pref.getIntegerPreference("plugin/Transform/AnchorPoint");
+	var bounds = getBounds(item);
+	var width = bounds.right - bounds.left;
 
-    // Reference point positions: 0-8 (left-middle-right for each of top-center-bottom)
-    // Left (0,3,6): no offset
-    // Center (1,4,7): half width offset
-    // Right (2,5,8): full width offset
-    if (/[036]/.test(point.toString())) return 0;
-    if (/[147]/.test(point.toString())) return width / 2;
-    if (/[258]/.test(point.toString())) return width;
+	// Reference point positions: 0-8 (left-middle-right for each of top-center-bottom)
+	// Left (0,3,6): no offset
+	// Center (1,4,7): half width offset
+	// Right (2,5,8): full width offset
+	if (/[036]/.test(point.toString())) return 0;
+	if (/[147]/.test(point.toString())) return width / 2;
+	if (/[258]/.test(point.toString())) return width;
 
-    return 0; // Default to left
+	return 0; // Default to left
 }
 
 function calculateSpace(baseItems) {
-    var leftBounds = getBounds(baseItems.left);
-    var rightBounds = getBounds(baseItems.right);
-    return Math.abs(rightBounds.left - leftBounds.right);
+	var leftBounds = getBounds(baseItems.left);
+	var rightBounds = getBounds(baseItems.right);
+	return Math.abs(rightBounds.left - leftBounds.right);
 }
 
 function getBaseItems(selection) {
-    var leftItem = selection[0];
-    var rightItem = selection[0];
+	var leftItem = selection[0];
+	var rightItem = selection[0];
 
-    for (var i = 1; i < selection.length; i++) {
-        var item = selection[i];
-        var bounds = getBounds(item);
+	for (var i = 1; i < selection.length; i++) {
+		var item = selection[i];
+		var bounds = getBounds(item);
 
-        var leftBounds = getBounds(leftItem);
-        var rightBounds = getBounds(rightItem);
+		var leftBounds = getBounds(leftItem);
+		var rightBounds = getBounds(rightItem);
 
-        if (bounds.left < leftBounds.left) {
-            leftItem = item;
-        }
+		if (bounds.left < leftBounds.left) {
+			leftItem = item;
+		}
 
-        if (bounds.left > rightBounds.left) {
-            rightItem = item;
-        }
-    }
+		if (bounds.left > rightBounds.left) {
+			rightItem = item;
+		}
+	}
 
-    return {
-        left: leftItem,
-        right: rightItem
-    };
+	return {
+		left: leftItem,
+		right: rightItem,
+	};
 }
 
 function getTargetItems(selection, baseItems) {
-    var leftBounds = getBounds(baseItems.left);
-    var rightBounds = getBounds(baseItems.right);
-    var items = [];
+	var leftBounds = getBounds(baseItems.left);
+	var rightBounds = getBounds(baseItems.right);
+	var items = [];
 
-    for (var i = 0; i < selection.length; i++) {
-        var item = selection[i];
-        var bounds = getBounds(item);
+	for (var i = 0; i < selection.length; i++) {
+		var item = selection[i];
+		var bounds = getBounds(item);
 
-        if (bounds.left > leftBounds.left && bounds.left < rightBounds.left) {
-            items.push(item);
-        }
-    }
+		if (bounds.left > leftBounds.left && bounds.left < rightBounds.left) {
+			items.push(item);
+		}
+	}
 
-    // Sort by horizontal position (left to right)
-    items.sort(function(a, b) {
-        var boundsA = getBounds(a);
-        var boundsB = getBounds(b);
-        return boundsA.left - boundsB.left;
-    });
+	// Sort by horizontal position (left to right)
+	items.sort(function (a, b) {
+		var boundsA = getBounds(a);
+		var boundsB = getBounds(b);
+		return boundsA.left - boundsB.left;
+	});
 
-    return items;
+	return items;
 }
 
 function getBounds(item) {
-    var pref = app.preferences;
-    var usePreviewBounds = pref.getBooleanPreference('includeStrokeInBounds');
-    var bounds = usePreviewBounds ? item.visibleBounds : item.geometricBounds;
+	var pref = app.preferences;
+	var usePreviewBounds = pref.getBooleanPreference("includeStrokeInBounds");
+	var bounds = usePreviewBounds ? item.visibleBounds : item.geometricBounds;
 
-    return {
-        top: bounds[1],
-        left: bounds[0],
-        bottom: bounds[3],
-        right: bounds[2]
-    };
+	return {
+		top: bounds[1],
+		left: bounds[0],
+		bottom: bounds[3],
+		right: bounds[2],
+	};
 }
 
 // ============================================================================
@@ -166,13 +171,13 @@ function getBounds(item) {
 // ============================================================================
 
 if (!AIS.Document.hasDocument()) {
-    alert('No document\nOpen a document and try again');
+	alert("No document\nOpen a document and try again");
 } else if (!AIS.Document.hasSelection()) {
-    alert('No objects selected\nSelect at least 3 objects and try again');
+	alert("No objects selected\nSelect at least 3 objects and try again");
 } else {
-    try {
-        main();
-    } catch (e) {
-        AIS.Error.show('Script error', e);
-    }
+	try {
+		main();
+	} catch (e) {
+		AIS.Error.show("Script error", e);
+	}
 }

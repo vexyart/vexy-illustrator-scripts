@@ -5,14 +5,17 @@
 ## Description
 
 **Summary:**
+
 <!-- Provide a clear and concise description of your changes -->
 
 **Related Issue:**
+
 <!-- Link to the issue this PR addresses (e.g., Fixes #123) -->
 
 ## Type of Change
 
 **What type of change is this?**
+
 - [ ] Bug fix (non-breaking change that fixes an issue)
 - [ ] New script (adds a new script to the library)
 - [ ] Enhancement (improves an existing script)
@@ -24,6 +27,7 @@
 ## Script Category
 
 **If this PR adds or modifies scripts, which category?**
+
 - [ ] Artboards
 - [ ] Colors
 - [ ] Documents
@@ -47,38 +51,49 @@
 ## Changes Made
 
 **Detailed changes:**
+
 <!-- List the specific changes made in this PR -->
+
 -
 -
 -
 
 **Files modified:**
+
 <!-- List the files that were changed -->
+
 -
 -
 
 **Files added:**
+
 <!-- List any new files -->
+
 -
 -
 
 ## Testing Performed
 
 **Manual Testing:**
+
 <!-- Describe the testing you performed -->
 
 **Test Environment:**
-- Adobe Illustrator version: _______
-- Operating System: _______
-- Document type tested: _______
+
+- Adobe Illustrator version: \_\_\_\_\_\_\_
+- Operating System: \_\_\_\_\_\_\_
+- Document type tested: \_\_\_\_\_\_\_
 
 **Test Cases:**
+
 <!-- List specific scenarios you tested -->
+
 - [ ] Test case 1:
 - [ ] Test case 2:
 - [ ] Test case 3:
 
 **Edge Cases Tested:**
+
 - [ ] Empty document
 - [ ] No selection (if applicable)
 - [ ] Large document (100+ objects)
@@ -89,6 +104,7 @@
 ## ES3 Compliance Checklist
 
 **ExtendScript Compatibility:**
+
 - [ ] No `const` declarations (use `var` only)
 - [ ] No `let` declarations (use `var` only)
 - [ ] No arrow functions (use `function() {}`)
@@ -100,6 +116,7 @@
 - [ ] No default parameters (handle undefined explicitly)
 
 **Code verified ES3 compliant:**
+
 ```bash
 # Command used to verify
 grep -E "(const |let |=>|class |`)" [filename].jsx
@@ -109,6 +126,7 @@ grep -E "(const |let |=>|class |`)" [filename].jsx
 ## AIS Framework Integration
 
 **AIS Library Usage:**
+
 - [ ] Uses `#include "../lib/core.jsx"` at top of file
 - [ ] Uses AIS namespace for utilities (AIS.Units, AIS.JSON, etc.)
 - [ ] No duplicate implementations of AIS library functions
@@ -116,15 +134,18 @@ grep -E "(const |let |=>|class |`)" [filename].jsx
 - [ ] Document validation uses `AIS.Document.hasDocument()`
 
 **AIS Functions Used:**
+
 <!-- List which AIS functions your code uses -->
+
 - `AIS.Units.convert()` - for unit conversions
 - `AIS.JSON.stringify/parse()` - for settings persistence
 - `AIS.Document.hasDocument()` - for validation
-- Other: _______
+- Other: \_\_\_\_\_\_\_
 
 ## Code Quality
 
 **Standards Followed:**
+
 - [ ] Standard script structure (CONFIGURATION → MAIN → CORE LOGIC → UI → UTILITIES)
 - [ ] JSDoc comments for functions
 - [ ] Descriptive variable names
@@ -133,6 +154,7 @@ grep -E "(const |let |=>|class |`)" [filename].jsx
 - [ ] User-friendly error messages
 
 **Code Review:**
+
 - [ ] No hardcoded paths (uses `Folder.myDocuments`, etc.)
 - [ ] No magic numbers (uses named constants)
 - [ ] Proper indentation and formatting
@@ -142,6 +164,7 @@ grep -E "(const |let |=>|class |`)" [filename].jsx
 ## Documentation
 
 **Documentation Updated:**
+
 - [ ] Script header includes @version, @description, @category
 - [ ] Added/updated category README.md (if new script)
 - [ ] Updated CHANGELOG.md with changes
@@ -149,6 +172,7 @@ grep -E "(const |let |=>|class |`)" [filename].jsx
 - [ ] Updated WORK.md with session notes (if applicable)
 
 **Usage Documentation:**
+
 <!-- Briefly describe how to use the new/modified functionality -->
 
 ## Screenshots
@@ -156,34 +180,42 @@ grep -E "(const |let |=>|class |`)" [filename].jsx
 <!-- If applicable, add screenshots demonstrating the changes -->
 
 **Before:**
+
 <!-- Screenshot of old behavior (for bug fixes/enhancements) -->
 
 **After:**
+
 <!-- Screenshot of new behavior -->
 
 ## Breaking Changes
 
 **Does this PR introduce breaking changes?**
+
 - [ ] Yes (explain below)
 - [ ] No
 
 **If yes, what breaks and how should users adapt?**
+
 <!-- Describe the breaking changes and migration path -->
 
 ## Dependencies
 
 **Does this PR depend on other PRs or issues?**
+
 - [ ] Yes (list below)
 - [ ] No
 
 **Dependencies:**
+
 <!-- List any dependencies -->
+
 -
 -
 
 ## Contributor Checklist
 
 **Before submitting:**
+
 - [ ] I've read CONTRIBUTING.md
 - [ ] I've tested the changes in Adobe Illustrator
 - [ ] I've verified ES3 compliance
@@ -193,6 +225,7 @@ grep -E "(const |let |=>|class |`)" [filename].jsx
 - [ ] My commit messages are descriptive
 
 **For new scripts:**
+
 - [ ] Script follows standard structure
 - [ ] Script is in the correct category folder
 - [ ] Filename is PascalCase (e.g., ScriptName.jsx)
@@ -201,6 +234,7 @@ grep -E "(const |let |=>|class |`)" [filename].jsx
 - [ ] Error handling is comprehensive
 
 **For AIS library changes:**
+
 - [ ] Changes are backward compatible (or documented)
 - [ ] Tested with multiple existing scripts
 - [ ] Updated lib/README.md API documentation
@@ -211,12 +245,14 @@ grep -E "(const |let |=>|class |`)" [filename].jsx
 <!-- Add any other context about the PR here -->
 
 **Motivation:**
+
 <!-- Why is this change needed? What problem does it solve? -->
 
 **Alternatives Considered:**
+
 <!-- What other approaches did you consider? Why did you choose this one? -->
 
----
+______________________________________________________________________
 
 **Thank you for contributing to Vexy Illustrator Scripts!**
 

@@ -25,71 +25,77 @@
  * @compatibility Adobe Illustrator CC 2019-2025
  */
 
-
-
-
 //@target illustrator
-var c=File(Folder.myDocuments+"/Adobe Scripts/vexy-ville.ini");if(c.exists){c.open('r');var p=c.read();c.close();var l=File(p+".lib/core.jsx");if(l.exists)$.evalFile(l.fsName);}
-app.preferences.setBooleanPreference('ShowExternalJSXWarning', false);
+var c = File(Folder.myDocuments + "/Adobe Scripts/vexy-ville.ini");
+if (c.exists) {
+	c.open("r");
+	var p = c.read();
+	c.close();
+	var l = File(p + ".lib/core.jsx");
+	if (l.exists) $.evalFile(l.fsName);
+}
+app.preferences.setBooleanPreference("ShowExternalJSXWarning", false);
 
 // ============================================================================
 // CONFIGURATION
 // ============================================================================
 var CFG = {
-    removeTopPaths: true,    // Remove top paths after division
-    randomStrokeColor: false // Apply random stroke colors to segments
+	removeTopPaths: true, // Remove top paths after division
+	randomStrokeColor: false, // Apply random stroke colors to segments
 };
 
 // ============================================================================
 // MAIN FUNCTION
 // ============================================================================
 function main() {
-    var paths = collectPaths(selection);
+	var paths = collectPaths(selection);
 
-    if (paths.length < 2) {
-        alert('Not enough paths\nSelect at least two paths');
-        return;
-    }
+	if (paths.length < 2) {
+		alert("Not enough paths\nSelect at least two paths");
+		return;
+	}
 
-    // Add intersection points using Planet X
-    addIntersectionPoints();
+	// Add intersection points using Planet X
+	addIntersectionPoints();
 
-    // Check for Planet X error (paths split unexpectedly)
-    if (selection.length !== paths.length) {
-        selection = null;
-        app.redraw();
-        alert('Path problem\n' +
-              'Due to an Illustrator error, resulting paths got split.\n' +
-              'Try moving the paths slightly before running the script again.',
-              'Script Error');
-        app.undo();
-        return;
-    }
+	// Check for Planet X error (paths split unexpectedly)
+	if (selection.length !== paths.length) {
+		selection = null;
+		app.redraw();
+		alert(
+			"Path problem\n" +
+				"Due to an Illustrator error, resulting paths got split.\n" +
+				"Try moving the paths slightly before running the script again.",
+			"Script Error",
+		);
+		app.undo();
+		return;
+	}
 
-    var lastIdx = selection.length - 1;
-    var bottomPath = selection[lastIdx];
-    var topPaths = convertToArray(selection);
-    topPaths.splice(lastIdx, 1);
+	var lastIdx = selection.length - 1;
+	var bottomPath = selection[lastIdx];
+	var topPaths = convertToArray(selection);
+	topPaths.splice(lastIdx, 1);
 
-    // Get intersection points
-    var topPoints = collectAllPoints(topPaths);
-    var intersectionIndices = findIntersectionPoints(bottomPath, topPoints);
+	// Get intersection points
+	var topPoints = collectAllPoints(topPaths);
+	var intersectionIndices = findIntersectionPoints(bottomPath, topPoints);
 
-    // Divide bottom path at intersection points
-    selectPathPoints(bottomPath, intersectionIndices);
-    dividePathAtSelectedPoints(bottomPath);
+	// Divide bottom path at intersection points
+	selectPathPoints(bottomPath, intersectionIndices);
+	dividePathAtSelectedPoints(bottomPath);
 
-    // Apply random stroke colors if enabled
-    if (CFG.randomStrokeColor) {
-        applyRandomColors();
-    }
+	// Apply random stroke colors if enabled
+	if (CFG.randomStrokeColor) {
+		applyRandomColors();
+	}
 
-    // Remove top paths if enabled
-    if (CFG.removeTopPaths) {
-        for (var i = topPaths.length - 1; i >= 0; i--) {
-            topPaths[i].remove();
-        }
-    }
+	// Remove top paths if enabled
+	if (CFG.removeTopPaths) {
+		for (var i = topPaths.length - 1; i >= 0; i--) {
+			topPaths[i].remove();
+		}
+	}
 }
 
 // ============================================================================
@@ -102,35 +108,35 @@ function main() {
  * @returns {Array} Array of valid path items
  */
 function collectPaths(coll) {
-    var out = [];
+	var out = [];
 
-    for (var i = 0; i < coll.length; i++) {
-        var item = coll[i];
+	for (var i = 0; i < coll.length; i++) {
+		var item = coll[i];
 
-        if (item.typename === 'GroupItem' && item.pageItems.length > 0) {
-            out = out.concat(collectPaths(item.pageItems));
-        } else if (item.typename === 'PathItem') {
-            // Ensure path has stroke
-            if (!item.stroked) {
-                item.stroked = true;
-                item.strokeWidth = 1;
-                item.strokeColor = generateRandomColor();
-            }
+		if (item.typename === "GroupItem" && item.pageItems.length > 0) {
+			out = out.concat(collectPaths(item.pageItems));
+		} else if (item.typename === "PathItem") {
+			// Ensure path has stroke
+			if (!item.stroked) {
+				item.stroked = true;
+				item.strokeWidth = 1;
+				item.strokeColor = generateRandomColor();
+			}
 
-            // Keep only stroked paths with visible width
-            if (item.stroked && item.strokeWidth > 0) {
-                item.filled = false;
-                out.push(item);
-            } else {
-                item.selected = false;
-            }
-        } else {
-            // Deselect non-path items
-            item.selected = false;
-        }
-    }
+			// Keep only stroked paths with visible width
+			if (item.stroked && item.strokeWidth > 0) {
+				item.filled = false;
+				out.push(item);
+			} else {
+				item.selected = false;
+			}
+		} else {
+			// Deselect non-path items
+			item.selected = false;
+		}
+	}
 
-    return out;
+	return out;
 }
 
 /**
@@ -139,11 +145,11 @@ function collectPaths(coll) {
  * @returns {Array} Standard JavaScript array
  */
 function convertToArray(coll) {
-    var out = [];
-    for (var i = 0; i < coll.length; i++) {
-        out.push(coll[i]);
-    }
-    return out;
+	var out = [];
+	for (var i = 0; i < coll.length; i++) {
+		out.push(coll[i]);
+	}
+	return out;
 }
 
 /**
@@ -152,19 +158,19 @@ function convertToArray(coll) {
  * @returns {Array} Array of anchor point coordinates
  */
 function collectAllPoints(paths) {
-    var out = [];
+	var out = [];
 
-    for (var i = 0; i < paths.length; i++) {
-        var item = paths[i];
-        if (item.typename !== 'PathItem') continue;
+	for (var i = 0; i < paths.length; i++) {
+		var item = paths[i];
+		if (item.typename !== "PathItem") continue;
 
-        var pp = item.pathPoints;
-        for (var j = 0; j < pp.length; j++) {
-            out.push(pp[j].anchor);
-        }
-    }
+		var pp = item.pathPoints;
+		for (var j = 0; j < pp.length; j++) {
+			out.push(pp[j].anchor);
+		}
+	}
 
-    return out;
+	return out;
 }
 
 /**
@@ -172,17 +178,17 @@ function collectAllPoints(paths) {
  * Uses Illustrator's built-in Planet X feature
  */
 function addIntersectionPoints() {
-    app.executeMenuCommand('group');
-    app.executeMenuCommand('Make Planet X');
-    selection[0].translate(0, 0); // Force view update
-    app.executeMenuCommand('Expand Planet X');
+	app.executeMenuCommand("group");
+	app.executeMenuCommand("Make Planet X");
+	selection[0].translate(0, 0); // Force view update
+	app.executeMenuCommand("Expand Planet X");
 
-    try {
-        app.executeMenuCommand('ungroup');
-        app.executeMenuCommand('ungroup');
-    } catch (err) {
-        // Silently handle ungroup errors
-    }
+	try {
+		app.executeMenuCommand("ungroup");
+		app.executeMenuCommand("ungroup");
+	} catch (err) {
+		// Silently handle ungroup errors
+	}
 }
 
 /**
@@ -192,19 +198,19 @@ function addIntersectionPoints() {
  * @returns {Array} Array of path point indices
  */
 function findIntersectionPoints(path, points) {
-    if (path.typename !== 'PathItem') return [];
+	if (path.typename !== "PathItem") return [];
 
-    var pathPoints = path.pathPoints;
-    var indices = [];
+	var pathPoints = path.pathPoints;
+	var indices = [];
 
-    for (var i = 0; i < pathPoints.length; i++) {
-        var pt = pathPoints[i];
-        if (points.length && matchesCoordinate(pt.anchor, points)) {
-            indices.push(i);
-        }
-    }
+	for (var i = 0; i < pathPoints.length; i++) {
+		var pt = pathPoints[i];
+		if (points.length && matchesCoordinate(pt.anchor, points)) {
+			indices.push(i);
+		}
+	}
 
-    return indices;
+	return indices;
 }
 
 /**
@@ -214,14 +220,16 @@ function findIntersectionPoints(path, points) {
  * @returns {Boolean} True if match found
  */
 function matchesCoordinate(coord, coordList) {
-    for (var i = 0; i < coordList.length; i++) {
-        if (coord[0].toFixed(2) == coordList[i][0].toFixed(2) &&
-            coord[1].toFixed(2) == coordList[i][1].toFixed(2)) {
-            coordList.splice(i, 1); // Remove matched point
-            return true;
-        }
-    }
-    return false;
+	for (var i = 0; i < coordList.length; i++) {
+		if (
+			coord[0].toFixed(2) == coordList[i][0].toFixed(2) &&
+			coord[1].toFixed(2) == coordList[i][1].toFixed(2)
+		) {
+			coordList.splice(i, 1); // Remove matched point
+			return true;
+		}
+	}
+	return false;
 }
 
 /**
@@ -230,11 +238,11 @@ function matchesCoordinate(coord, coordList) {
  * @param {Array} indices - Array of point indices to select
  */
 function selectPathPoints(path, indices) {
-    selection = [];
-    for (var i = 0; i < indices.length; i++) {
-        var idx = indices[i];
-        path.pathPoints[idx].selected = PathPointSelection.ANCHORPOINT;
-    }
+	selection = [];
+	for (var i = 0; i < indices.length; i++) {
+		var idx = indices[i];
+		path.pathPoints[idx].selected = PathPointSelection.ANCHORPOINT;
+	}
 }
 
 /**
@@ -243,62 +251,63 @@ function selectPathPoints(path, indices) {
  * @param {PathItem} path - Path to divide
  */
 function dividePathAtSelectedPoints(path) {
-    if (!path) return;
+	if (!path) return;
 
-    var pp = path.pathPoints;
-    var firstAnchSel = isPointSelected(pp[0]);
-    var indices = [[0]];
+	var pp = path.pathPoints;
+	var firstAnchSel = isPointSelected(pp[0]);
+	var indices = [[0]];
 
-    // Build index groups between selected points
-    for (var i = 1; i < pp.length; i++) {
-        indices[indices.length - 1].push(i);
-        if (isPointSelected(pp[i])) {
-            indices.push([i]);
-        }
-    }
+	// Build index groups between selected points
+	for (var i = 1; i < pp.length; i++) {
+		indices[indices.length - 1].push(i);
+		if (isPointSelected(pp[i])) {
+			indices.push([i]);
+		}
+	}
 
-    // Check if division is needed
-    if (indices.length < 2 && !(firstAnchSel && path.closed)) {
-        return;
-    }
+	// Check if division is needed
+	if (indices.length < 2 && !(firstAnchSel && path.closed)) {
+		return;
+	}
 
-    // Adjust indices for closed paths
-    if (path.closed) {
-        if (firstAnchSel) {
-            indices[indices.length - 1].push(0);
-        } else {
-            var firstGroup = indices.shift();
-            indices[indices.length - 1] = indices[indices.length - 1].concat(firstGroup);
-        }
-    }
+	// Adjust indices for closed paths
+	if (path.closed) {
+		if (firstAnchSel) {
+			indices[indices.length - 1].push(0);
+		} else {
+			var firstGroup = indices.shift();
+			indices[indices.length - 1] =
+				indices[indices.length - 1].concat(firstGroup);
+		}
+	}
 
-    // Create new paths from index groups
-    for (var i = 0; i < indices.length; i++) {
-        var idxGroup = indices[i];
-        var anchors = [];
+	// Create new paths from index groups
+	for (var i = 0; i < indices.length; i++) {
+		var idxGroup = indices[i];
+		var anchors = [];
 
-        // Collect anchors for this segment
-        for (var j = idxGroup.length - 1; j >= 0; j--) {
-            anchors.unshift(pp[idxGroup[j]].anchor);
-        }
+		// Collect anchors for this segment
+		for (var j = idxGroup.length - 1; j >= 0; j--) {
+			anchors.unshift(pp[idxGroup[j]].anchor);
+		}
 
-        // Create duplicate path with segment
-        var newPath = path.duplicate();
-        newPath.closed = false;
-        newPath.setEntirePath(anchors);
+		// Create duplicate path with segment
+		var newPath = path.duplicate();
+		newPath.closed = false;
+		newPath.setEntirePath(anchors);
 
-        // Copy handle directions and point types
-        for (var j = newPath.pathPoints.length - 1; j >= 0; j--) {
-            newPath.pathPoints[j].rightDirection = pp[idxGroup[j]].rightDirection;
-            newPath.pathPoints[j].leftDirection = pp[idxGroup[j]].leftDirection;
-            newPath.pathPoints[j].pointType = pp[idxGroup[j]].pointType;
-        }
+		// Copy handle directions and point types
+		for (var j = newPath.pathPoints.length - 1; j >= 0; j--) {
+			newPath.pathPoints[j].rightDirection = pp[idxGroup[j]].rightDirection;
+			newPath.pathPoints[j].leftDirection = pp[idxGroup[j]].leftDirection;
+			newPath.pathPoints[j].pointType = pp[idxGroup[j]].pointType;
+		}
 
-        newPath.selected = true;
-    }
+		newPath.selected = true;
+	}
 
-    // Remove original path
-    path.remove();
+	// Remove original path
+	path.remove();
 }
 
 /**
@@ -307,20 +316,20 @@ function dividePathAtSelectedPoints(path) {
  * @returns {Boolean} True if anchor point is selected
  */
 function isPointSelected(point) {
-    return point.selected === PathPointSelection.ANCHORPOINT;
+	return point.selected === PathPointSelection.ANCHORPOINT;
 }
 
 /**
  * Apply random stroke colors to selected paths
  */
 function applyRandomColors() {
-    var isRgb = (app.activeDocument.documentColorSpace === DocumentColorSpace.RGB);
+	var isRgb = app.activeDocument.documentColorSpace === DocumentColorSpace.RGB;
 
-    for (var i = selection.length - 1; i >= 0; i--) {
-        if (selection[i].stroked) {
-            selection[i].strokeColor = generateRandomColor(isRgb);
-        }
-    }
+	for (var i = selection.length - 1; i >= 0; i--) {
+		if (selection[i].stroked) {
+			selection[i].strokeColor = generateRandomColor(isRgb);
+		}
+	}
 }
 
 // ============================================================================
@@ -333,22 +342,22 @@ function applyRandomColors() {
  * @returns {Color} Random color object
  */
 function generateRandomColor(isRgb) {
-    if (arguments.length === 0) isRgb = true;
+	if (arguments.length === 0) isRgb = true;
 
-    var c = isRgb ? new RGBColor() : new CMYKColor();
+	var c = isRgb ? new RGBColor() : new CMYKColor();
 
-    if (isRgb) {
-        c.red = Math.min(randomInt(0, 255, 8), 255);
-        c.green = Math.min(randomInt(0, 255, 8), 255);
-        c.blue = Math.min(randomInt(0, 255, 8), 255);
-    } else {
-        c.cyan = randomInt(0, 100, 5);
-        c.magenta = randomInt(0, 100, 5);
-        c.yellow = randomInt(0, 100, 5);
-        c.black = 0;
-    }
+	if (isRgb) {
+		c.red = Math.min(randomInt(0, 255, 8), 255);
+		c.green = Math.min(randomInt(0, 255, 8), 255);
+		c.blue = Math.min(randomInt(0, 255, 8), 255);
+	} else {
+		c.cyan = randomInt(0, 100, 5);
+		c.magenta = randomInt(0, 100, 5);
+		c.yellow = randomInt(0, 100, 5);
+		c.black = 0;
+	}
 
-    return c;
+	return c;
 }
 
 /**
@@ -359,8 +368,8 @@ function generateRandomColor(isRgb) {
  * @returns {Number} Random integer
  */
 function randomInt(min, max, step) {
-    var rand = min - 0.5 + Math.random() * (max - min + 1);
-    return Math.round(rand / step) * step;
+	var rand = min - 0.5 + Math.random() * (max - min + 1);
+	return Math.round(rand / step) * step;
 }
 
 // ============================================================================
@@ -368,13 +377,13 @@ function randomInt(min, max, step) {
 // ============================================================================
 
 if (!AIS.Document.hasDocument()) {
-    alert('No document\nOpen a document and try again');
+	alert("No document\nOpen a document and try again");
 } else if (!AIS.Document.hasSelection()) {
-    alert('No selection\nSelect two or more paths and try again');
+	alert("No selection\nSelect two or more paths and try again");
 } else {
-    try {
-        main();
-    } catch (e) {
-        AIS.Error.show('Script error', e);
-    }
+	try {
+		main();
+	} catch (e) {
+		AIS.Error.show("Script error", e);
+	}
 }

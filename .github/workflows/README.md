@@ -9,8 +9,8 @@ This directory is reserved for future GitHub Actions CI/CD workflows for the Vex
 **No automated workflows are currently active.** This is intentional because:
 
 1. **ExtendScript Testing Limitation:** Adobe Illustrator scripts require manual testing in the actual Illustrator application
-2. **No Automated Test Environment:** ExtendScript cannot be tested in Node.js, browser, or standard CI environments
-3. **Manual Testing Required:** All scripts must be manually executed in Illustrator to verify functionality
+1. **No Automated Test Environment:** ExtendScript cannot be tested in Node.js, browser, or standard CI environments
+1. **Manual Testing Required:** All scripts must be manually executed in Illustrator to verify functionality
 
 ## Future Workflow Opportunities
 
@@ -21,6 +21,7 @@ While automated script execution isn't feasible, the following workflows could i
 **Purpose:** Validate that all production scripts use only ES3 syntax
 
 **Implementation:**
+
 ```yaml
 name: ES3 Compliance Check
 on: [push, pull_request]
@@ -40,6 +41,7 @@ jobs:
 ```
 
 **Benefits:**
+
 - Prevents ES6+ syntax from entering production code
 - Catches violations before manual testing
 - Fast feedback in pull requests
@@ -49,6 +51,7 @@ jobs:
 **Purpose:** Ensure all scripts have proper headers and documentation
 
 **Implementation:**
+
 ```yaml
 name: Documentation Check
 on: [push, pull_request]
@@ -70,6 +73,7 @@ jobs:
 ```
 
 **Benefits:**
+
 - Enforces documentation standards
 - Catches missing headers
 - Maintains project quality
@@ -79,6 +83,7 @@ jobs:
 **Purpose:** Verify all production scripts include the AIS library
 
 **Implementation:**
+
 ```yaml
 name: AIS Integration Check
 on: [push, pull_request]
@@ -100,6 +105,7 @@ jobs:
 ```
 
 **Benefits:**
+
 - Ensures consistent library usage
 - Prevents scripts without AIS utilities
 - Maintains architectural standards
@@ -109,6 +115,7 @@ jobs:
 **Purpose:** Enforce PascalCase naming for script files
 
 **Implementation:**
+
 ```yaml
 name: Naming Convention Check
 on: [push, pull_request]
@@ -128,6 +135,7 @@ jobs:
 ```
 
 **Benefits:**
+
 - Enforces project naming standards
 - Prevents inconsistent file naming
 - Maintains professional appearance
@@ -137,6 +145,7 @@ jobs:
 **Purpose:** Track documentation growth over time
 
 **Implementation:**
+
 ```yaml
 name: Documentation Stats
 on: [push]
@@ -156,6 +165,7 @@ jobs:
 ```
 
 **Benefits:**
+
 - Tracks documentation progress
 - Celebrates documentation milestones
 - Provides visibility into project health
@@ -165,6 +175,7 @@ jobs:
 **Purpose:** Track modernization progress
 
 **Implementation:**
+
 ```yaml
 name: Modernization Progress
 on: [push]
@@ -184,6 +195,7 @@ jobs:
 ```
 
 **Benefits:**
+
 - Visualizes project progress
 - Motivates continued work
 - Tracks velocity over time
@@ -191,6 +203,7 @@ jobs:
 ## Why Not Full CI/CD?
 
 **ExtendScript Reality:**
+
 - ExtendScript is Adobe's proprietary JavaScript engine
 - Only runs within Adobe applications (Illustrator, Photoshop, InDesign)
 - No headless mode or command-line execution
@@ -198,6 +211,7 @@ jobs:
 - Manual testing is the only verification method
 
 **What We Can't Automate:**
+
 - Script execution and functionality testing
 - UI dialog testing
 - Illustrator document manipulation
@@ -206,6 +220,7 @@ jobs:
 - Visual output verification
 
 **What We CAN Automate:**
+
 - Static code analysis (ES3 compliance)
 - Documentation verification
 - File naming conventions
@@ -215,16 +230,21 @@ jobs:
 ## Implementation Recommendations
 
 ### Phase 1: Start Simple
+
 Begin with the ES3 Compliance Checker - it provides immediate value and prevents the most common errors.
 
 ### Phase 2: Add Documentation Checks
+
 Once ES3 checks are working, add documentation and AIS integration checks.
 
 ### Phase 3: Add Reporting
+
 Implement progress tracking and statistics reporting for visibility.
 
 ### Phase 4: Consider Advanced Checks
+
 Add more sophisticated analysis as needed:
+
 - JSDoc validation
 - Code complexity metrics
 - Duplicate code detection
@@ -255,21 +275,25 @@ find Favorites/ Artboards/ Colors/ Text/ Layers/ Paths/ Transform/ Utilities/ -n
 ## Workflow Best Practices
 
 **Keep It Fast:**
+
 - Static analysis should complete in under 30 seconds
 - No external dependencies or downloads
 - Use simple bash/grep commands when possible
 
 **Make It Helpful:**
+
 - Clear error messages that guide fixes
 - Link to relevant documentation
 - Show exactly which files have issues
 
 **Make It Reliable:**
+
 - Don't fail on false positives
 - Handle edge cases gracefully
 - Test workflows thoroughly before enabling
 
 **Make It Visible:**
+
 - Use GitHub Step Summaries for reports
 - Add badges to README.md
 - Celebrate milestones and progress
@@ -281,7 +305,7 @@ find Favorites/ Artboards/ Colors/ Text/ Layers/ Paths/ Transform/ Utilities/ -n
 - [ExtendScript Documentation](https://extendscript.docsforadobe.dev/)
 - [Project CONTRIBUTING.md](../../CONTRIBUTING.md)
 
----
+______________________________________________________________________
 
 **Note:** This documentation serves as a reference for future CI/CD implementation. No workflows are currently active. When ready to implement, copy workflow examples above into `.yml` files in this directory.
 

@@ -25,7 +25,7 @@ LOADER_IIFE_RE = re.compile(
 
 
 LOADER_STANDALONE = (
-    "var c=File(Folder.myDocuments+\"/Adobe Scripts/vexy-ville.ini\");"
+    'var c=File(Folder.myDocuments+"/Adobe Scripts/vexy-ville.ini");'
     "if(c.exists){c.open('r');var p=c.read();c.close();var l=File(p+\".lib/core.jsx\");if(l.exists)$.evalFile(l.fsName);}"
 )
 
@@ -42,11 +42,22 @@ def ensure_target_and_loader(text: str) -> str:
     text = text.replace("\n" + LOADER_STANDALONE, "")
 
     has_target = re.search(r"^//@target illustrator\s*$", text, re.M) is not None
-    has_pref = re.search(r"^app\.preferences\.setBooleanPreference\('ShowExternalJSXWarning',[^\n]*\)\s*;?\s*$", text, re.M) is not None
+    has_pref = (
+        re.search(
+            r"^app\.preferences\.setBooleanPreference\('ShowExternalJSXWarning',[^\n]*\)\s*;?\s*$",
+            text,
+            re.M,
+        )
+        is not None
+    )
 
     # If we have an existing target and pref, replace the block from target..pref with canonical trio
     mt = re.search(r"^//@target illustrator\s*$", text, re.M)
-    mpref = re.search(r"^app\.preferences\.setBooleanPreference\('ShowExternalJSXWarning',[^\n]*\)\s*;?\s*$", text, re.M)
+    mpref = re.search(
+        r"^app\.preferences\.setBooleanPreference\('ShowExternalJSXWarning',[^\n]*\)\s*;?\s*$",
+        text,
+        re.M,
+    )
     if mt and mpref:
         start = mt.start()
         end = mpref.end()
@@ -71,7 +82,9 @@ def ensure_target_and_loader(text: str) -> str:
         insert_lines.append("//@target illustrator")
     insert_lines.append(LOADER_STANDALONE)
     if not has_pref:
-        insert_lines.append("app.preferences.setBooleanPreference('ShowExternalJSXWarning', false);")
+        insert_lines.append(
+            "app.preferences.setBooleanPreference('ShowExternalJSXWarning', false);"
+        )
 
     block = "\n" + "\n".join(insert_lines) + "\n"
     text = text[:insert_pos] + block + text[insert_pos:]
@@ -83,11 +96,20 @@ def extract_cfg_script_name(text: str) -> str:
     return m.group(2) + " error" if m else "Script error"
 
 
-def build_execute_block(doc_check: str | None, sel_check: str | None, error_title: str, validate_block: str | None) -> str:
+def build_execute_block(
+    doc_check: str | None,
+    sel_check: str | None,
+    error_title: str,
+    validate_block: str | None,
+) -> str:
     lines = []
-    lines.append("\n// ============================================================================")
+    lines.append(
+        "\n// ============================================================================"
+    )
     lines.append("// EXECUTE")
-    lines.append("// ============================================================================\n")
+    lines.append(
+        "// ============================================================================\n"
+    )
 
     if validate_block:
         # Use validation pattern (SCRIPT/validateEnvironment)
@@ -178,13 +200,17 @@ def remove_wrapper_and_build_execute(text: str) -> tuple[str, bool]:
     doc_check = None
     sel_check = None
 
-    m_doc = re.search(r"if\s*\(\s*!\s*AIS\.Document\.hasDocument\(\)\s*\)\s*\{([\s\S]*?)\}", content)
+    m_doc = re.search(
+        r"if\s*\(\s*!\s*AIS\.Document\.hasDocument\(\)\s*\)\s*\{([\s\S]*?)\}", content
+    )
     if m_doc:
         alert_doc = re.search(r"alert\((.*?)\)\s*;", m_doc.group(1), re.S)
         if alert_doc:
             doc_check = strip_returns("alert(" + alert_doc.group(1).strip() + ");")
 
-    m_sel = re.search(r"if\s*\(\s*!\s*AIS\.Document\.hasSelection\(\)\s*\)\s*\{([\s\S]*?)\}", content)
+    m_sel = re.search(
+        r"if\s*\(\s*!\s*AIS\.Document\.hasSelection\(\)\s*\)\s*\{([\s\S]*?)\}", content
+    )
     if m_sel:
         alert_sel = re.search(r"alert\((.*?)\)\s*;", m_sel.group(1), re.S)
         if alert_sel:
@@ -230,7 +256,7 @@ def main():
     files = 0
     for root, _, filenames in os.walk(ROOT):
         for fn in filenames:
-            if fn.endswith('.jsx'):
+            if fn.endswith(".jsx"):
                 files += 1
                 p = Path(root) / fn
                 if process_jsx_file(p):

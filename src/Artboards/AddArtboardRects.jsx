@@ -16,56 +16,59 @@
  * Use case: Useful for creating selection boundaries, export masks, or visual guides
  */
 
-
 //@target illustrator
-var c=File(Folder.myDocuments+"/Adobe Scripts/vexy-ville.ini");if(c.exists){c.open('r');var p=c.read();c.close();var l=File(p+".lib/core.jsx");if(l.exists)$.evalFile(l.fsName);}
-app.preferences.setBooleanPreference('ShowExternalJSXWarning', false);
+var c = File(Folder.myDocuments + "/Adobe Scripts/vexy-ville.ini");
+if (c.exists) {
+	c.open("r");
+	var p = c.read();
+	c.close();
+	var l = File(p + ".lib/core.jsx");
+	if (l.exists) $.evalFile(l.fsName);
+}
+app.preferences.setBooleanPreference("ShowExternalJSXWarning", false);
 
 // ============================================================================
 // CONFIGURATION
 // ============================================================================
 
 var CFG = {
-    layerName: 'Artboard Rectangles',
-    strokeWidth: 1,
-    strokeColor: { red: 0, green: 128, blue: 255 }, // Light blue
-    useStroke: true,  // Set to false for completely invisible rectangles
-    useFill: false
+	layerName: "Artboard Rectangles",
+	strokeWidth: 1,
+	strokeColor: { red: 0, green: 128, blue: 255 }, // Light blue
+	useStroke: true, // Set to false for completely invisible rectangles
+	useFill: false,
 };
 
 // ============================================================================
 // INITIALIZATION
 // ============================================================================
 
-
-
 // ============================================================================
 // MAIN FUNCTION
 // ============================================================================
 
 function main() {
-    var doc = app.activeDocument;
-    var artboards = doc.artboards;
+	var doc = app.activeDocument;
+	var artboards = doc.artboards;
 
-    if (artboards.length === 0) {
-        return;
-    }
+	if (artboards.length === 0) {
+		return;
+	}
 
-    try {
-        // Get or create dedicated layer
-        var layer = getOrCreateLayer(doc, CFG.layerName);
+	try {
+		// Get or create dedicated layer
+		var layer = getOrCreateLayer(doc, CFG.layerName);
 
-        // Create rectangle for each artboard
-        for (var i = 0; i < artboards.length; i++) {
-            createArtboardRect(doc, layer, artboards[i], i);
-        }
+		// Create rectangle for each artboard
+		for (var i = 0; i < artboards.length; i++) {
+			createArtboardRect(doc, layer, artboards[i], i);
+		}
 
-        // Move layer to bottom of layer stack
-        moveLayerToBottom(doc, layer);
-
-    } catch (e) {
-        // Silently fail
-    }
+		// Move layer to bottom of layer stack
+		moveLayerToBottom(doc, layer);
+	} catch (e) {
+		// Silently fail
+	}
 }
 
 // ============================================================================
@@ -81,40 +84,40 @@ function main() {
  * @returns {PathItem} The created rectangle
  */
 function createArtboardRect(doc, layer, artboard, index) {
-    var bounds = artboard.artboardRect;
-    // Artboard bounds format: [left, top, right, bottom]
-    var left = bounds[0];
-    var top = bounds[1];
-    var right = bounds[2];
-    var bottom = bounds[3];
+	var bounds = artboard.artboardRect;
+	// Artboard bounds format: [left, top, right, bottom]
+	var left = bounds[0];
+	var top = bounds[1];
+	var right = bounds[2];
+	var bottom = bounds[3];
 
-    var width = right - left;
-    var height = top - bottom;
+	var width = right - left;
+	var height = top - bottom;
 
-    // Create rectangle
-    // rectangle(top, left, width, height)
-    var rect = layer.pathItems.rectangle(top, left, width, height);
+	// Create rectangle
+	// rectangle(top, left, width, height)
+	var rect = layer.pathItems.rectangle(top, left, width, height);
 
-    // Name the rectangle for easy identification
-    rect.name = 'Artboard ' + (index + 1) + ' Rect';
+	// Name the rectangle for easy identification
+	rect.name = "Artboard " + (index + 1) + " Rect";
 
-    // Set appearance
-    rect.filled = CFG.useFill;
-    rect.stroked = CFG.useStroke;
+	// Set appearance
+	rect.filled = CFG.useFill;
+	rect.stroked = CFG.useStroke;
 
-    if (rect.stroked) {
-        rect.strokeWidth = CFG.strokeWidth;
-        rect.strokeColor = createRGBColor(
-            CFG.strokeColor.red,
-            CFG.strokeColor.green,
-            CFG.strokeColor.blue
-        );
-    }
+	if (rect.stroked) {
+		rect.strokeWidth = CFG.strokeWidth;
+		rect.strokeColor = createRGBColor(
+			CFG.strokeColor.red,
+			CFG.strokeColor.green,
+			CFG.strokeColor.blue,
+		);
+	}
 
-    // Move to bottom of layer z-order
-    rect.zOrder(ZOrderMethod.SENDTOBACK);
+	// Move to bottom of layer z-order
+	rect.zOrder(ZOrderMethod.SENDTOBACK);
 
-    return rect;
+	return rect;
 }
 
 /**
@@ -123,15 +126,15 @@ function createArtboardRect(doc, layer, artboard, index) {
  * @param {Layer} layer - The layer to move
  */
 function moveLayerToBottom(doc, layer) {
-    // Move layer to bottom by repeatedly moving it backward
-    // until it's at the bottom of the stack
-    var targetIndex = doc.layers.length - 1;
-    var currentIndex = getLayerIndex(doc, layer);
+	// Move layer to bottom by repeatedly moving it backward
+	// until it's at the bottom of the stack
+	var targetIndex = doc.layers.length - 1;
+	var currentIndex = getLayerIndex(doc, layer);
 
-    while (currentIndex < targetIndex) {
-        layer.zOrder(ZOrderMethod.SENDBACKWARD);
-        currentIndex++;
-    }
+	while (currentIndex < targetIndex) {
+		layer.zOrder(ZOrderMethod.SENDBACKWARD);
+		currentIndex++;
+	}
 }
 
 /**
@@ -141,12 +144,12 @@ function moveLayerToBottom(doc, layer) {
  * @returns {Number} The layer index (0-based)
  */
 function getLayerIndex(doc, targetLayer) {
-    for (var i = 0; i < doc.layers.length; i++) {
-        if (doc.layers[i] === targetLayer) {
-            return i;
-        }
-    }
-    return -1;
+	for (var i = 0; i < doc.layers.length; i++) {
+		if (doc.layers[i] === targetLayer) {
+			return i;
+		}
+	}
+	return -1;
 }
 
 // ============================================================================
@@ -160,20 +163,20 @@ function getLayerIndex(doc, targetLayer) {
  * @returns {Layer} The found or created layer
  */
 function getOrCreateLayer(doc, layerName) {
-    // Try to find existing layer
-    for (var i = 0; i < doc.layers.length; i++) {
-        if (doc.layers[i].name === layerName) {
-            var layer = doc.layers[i];
-            layer.locked = false;
-            layer.visible = true;
-            return layer;
-        }
-    }
+	// Try to find existing layer
+	for (var i = 0; i < doc.layers.length; i++) {
+		if (doc.layers[i].name === layerName) {
+			var layer = doc.layers[i];
+			layer.locked = false;
+			layer.visible = true;
+			return layer;
+		}
+	}
 
-    // Create new layer
-    var layer = doc.layers.add();
-    layer.name = layerName;
-    return layer;
+	// Create new layer
+	var layer = doc.layers.add();
+	layer.name = layerName;
+	return layer;
 }
 
 /**
@@ -184,11 +187,11 @@ function getOrCreateLayer(doc, layerName) {
  * @returns {RGBColor} The created color
  */
 function createRGBColor(r, g, b) {
-    var color = new RGBColor();
-    color.red = r;
-    color.green = g;
-    color.blue = b;
-    return color;
+	var color = new RGBColor();
+	color.red = r;
+	color.green = g;
+	color.blue = b;
+	return color;
 }
 
 // ============================================================================
@@ -196,7 +199,7 @@ function createRGBColor(r, g, b) {
 // ============================================================================
 
 try {
-    main();
+	main();
 } catch (e) {
-    AIS.Error.show('Script error', e);
+	AIS.Error.show("Script error", e);
 }

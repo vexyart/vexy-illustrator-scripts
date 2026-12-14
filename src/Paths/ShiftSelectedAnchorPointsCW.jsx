@@ -18,21 +18,25 @@
  * Modernized for AIS framework
  */
 
-
-
-
 //@target illustrator
-var c=File(Folder.myDocuments+"/Adobe Scripts/vexy-ville.ini");if(c.exists){c.open('r');var p=c.read();c.close();var l=File(p+".lib/core.jsx");if(l.exists)$.evalFile(l.fsName);}
-app.preferences.setBooleanPreference('ShowExternalJSXWarning', false);
+var c = File(Folder.myDocuments + "/Adobe Scripts/vexy-ville.ini");
+if (c.exists) {
+	c.open("r");
+	var p = c.read();
+	c.close();
+	var l = File(p + ".lib/core.jsx");
+	if (l.exists) $.evalFile(l.fsName);
+}
+app.preferences.setBooleanPreference("ShowExternalJSXWarning", false);
 
 // ============================================================================
 // CONFIGURATION
 // ============================================================================
 
 var CFG = {
-    scriptName: 'Shift Selected Anchor Points CW',
-    version: '1.0.0',
-    direction: 'cw'
+	scriptName: "Shift Selected Anchor Points CW",
+	version: "1.0.0",
+	direction: "cw",
 };
 
 // ============================================================================
@@ -40,24 +44,23 @@ var CFG = {
 // ============================================================================
 
 function main() {
-    try {
-        var items = app.activeDocument.selection;
-        var pathItems = getPathItems(items);
-        var textPathItems = getTextPathItems();
-        var allPaths = pathItems.concat(textPathItems);
+	try {
+		var items = app.activeDocument.selection;
+		var pathItems = getPathItems(items);
+		var textPathItems = getTextPathItems();
+		var allPaths = pathItems.concat(textPathItems);
 
-        if (allPaths.length === 0) {
-            alert('No paths found\nSelect paths with anchor points');
-            return;
-        }
+		if (allPaths.length === 0) {
+			alert("No paths found\nSelect paths with anchor points");
+			return;
+		}
 
-        for (var i = 0; i < allPaths.length; i++) {
-            shiftAnchorPointsCW(allPaths[i]);
-        }
-
-    } catch (error) {
-        AIS.Error.show('Shift Anchor Points CW Error', error);
-    }
+		for (var i = 0; i < allPaths.length; i++) {
+			shiftAnchorPointsCW(allPaths[i]);
+		}
+	} catch (error) {
+		AIS.Error.show("Shift Anchor Points CW Error", error);
+	}
 }
 
 // ============================================================================
@@ -65,37 +68,37 @@ function main() {
 // ============================================================================
 
 function shiftAnchorPointsCW(path) {
-    var selectedIndexes = getSelectedAnchorPointIndexes(path);
+	var selectedIndexes = getSelectedAnchorPointIndexes(path);
 
-    if (selectedIndexes.length === 0) {
-        return;
-    }
+	if (selectedIndexes.length === 0) {
+		return;
+	}
 
-    var pointCount = path.pathPoints.length;
-    var clockwise = (path.polarity === PolarityValues.POSITIVE);
+	var pointCount = path.pathPoints.length;
+	var clockwise = path.polarity === PolarityValues.POSITIVE;
 
-    var newIndexes = clockwise ?
-        getForwardIndexes(selectedIndexes, pointCount) :
-        getBackwardIndexes(selectedIndexes, pointCount);
+	var newIndexes = clockwise
+		? getForwardIndexes(selectedIndexes, pointCount)
+		: getBackwardIndexes(selectedIndexes, pointCount);
 
-    deselectAllPoints(path, selectedIndexes);
-    selectPoints(path, newIndexes);
+	deselectAllPoints(path, selectedIndexes);
+	selectPoints(path, newIndexes);
 }
 
 function deselectAllPoints(path, indexes) {
-    var NOSELECTION = PathPointSelection.NOSELECTION;
+	var NOSELECTION = PathPointSelection.NOSELECTION;
 
-    for (var i = 0; i < indexes.length; i++) {
-        path.pathPoints[indexes[i]].selected = NOSELECTION;
-    }
+	for (var i = 0; i < indexes.length; i++) {
+		path.pathPoints[indexes[i]].selected = NOSELECTION;
+	}
 }
 
 function selectPoints(path, indexes) {
-    var ANCHOR = PathPointSelection.ANCHORPOINT;
+	var ANCHOR = PathPointSelection.ANCHORPOINT;
 
-    for (var i = 0; i < indexes.length; i++) {
-        path.pathPoints[indexes[i]].selected = ANCHOR;
-    }
+	for (var i = 0; i < indexes.length; i++) {
+		path.pathPoints[indexes[i]].selected = ANCHOR;
+	}
 }
 
 // ============================================================================
@@ -103,39 +106,39 @@ function selectPoints(path, indexes) {
 // ============================================================================
 
 function getForwardIndexes(indexes, pointCount) {
-    var newIndexes = [];
+	var newIndexes = [];
 
-    for (var i = 0; i < indexes.length; i++) {
-        var newIndex = (indexes[i] < pointCount - 1) ? indexes[i] + 1 : 0;
-        newIndexes.push(newIndex);
-    }
+	for (var i = 0; i < indexes.length; i++) {
+		var newIndex = indexes[i] < pointCount - 1 ? indexes[i] + 1 : 0;
+		newIndexes.push(newIndex);
+	}
 
-    return newIndexes;
+	return newIndexes;
 }
 
 function getBackwardIndexes(indexes, pointCount) {
-    var newIndexes = [];
+	var newIndexes = [];
 
-    for (var i = 0; i < indexes.length; i++) {
-        var newIndex = (indexes[i] > 0) ? indexes[i] - 1 : pointCount - 1;
-        newIndexes.push(newIndex);
-    }
+	for (var i = 0; i < indexes.length; i++) {
+		var newIndex = indexes[i] > 0 ? indexes[i] - 1 : pointCount - 1;
+		newIndexes.push(newIndex);
+	}
 
-    return newIndexes;
+	return newIndexes;
 }
 
 function getSelectedAnchorPointIndexes(path) {
-    var ANCHOR = PathPointSelection.ANCHORPOINT;
-    var indexes = [];
-    var points = path.pathPoints;
+	var ANCHOR = PathPointSelection.ANCHORPOINT;
+	var indexes = [];
+	var points = path.pathPoints;
 
-    for (var i = 0; i < points.length; i++) {
-        if (points[i].selected === ANCHOR) {
-            indexes.push(i);
-        }
-    }
+	for (var i = 0; i < points.length; i++) {
+		if (points[i].selected === ANCHOR) {
+			indexes.push(i);
+		}
+	}
 
-    return indexes;
+	return indexes;
 }
 
 // ============================================================================
@@ -143,41 +146,41 @@ function getSelectedAnchorPointIndexes(path) {
 // ============================================================================
 
 function getPathItems(items) {
-    var paths = [];
+	var paths = [];
 
-    for (var i = 0; i < items.length; i++) {
-        var item = items[i];
+	for (var i = 0; i < items.length; i++) {
+		var item = items[i];
 
-        if (item.typename === 'PathItem') {
-            paths.push(item);
-        }
-        else if (item.typename === 'CompoundPathItem') {
-            paths = paths.concat(getPathItems(item.pathItems));
-        }
-        else if (item.typename === 'GroupItem') {
-            paths = paths.concat(getPathItems(item.pageItems));
-        }
-    }
+		if (item.typename === "PathItem") {
+			paths.push(item);
+		} else if (item.typename === "CompoundPathItem") {
+			paths = paths.concat(getPathItems(item.pathItems));
+		} else if (item.typename === "GroupItem") {
+			paths = paths.concat(getPathItems(item.pageItems));
+		}
+	}
 
-    return paths;
+	return paths;
 }
 
 function getTextPathItems() {
-    var AREA_TEXT = TextType.AREATEXT;
-    var PATH_TEXT = TextType.PATHTEXT;
-    var textPaths = [];
-    var textFrames = app.activeDocument.textFrames;
+	var AREA_TEXT = TextType.AREATEXT;
+	var PATH_TEXT = TextType.PATHTEXT;
+	var textPaths = [];
+	var textFrames = app.activeDocument.textFrames;
 
-    for (var i = 0; i < textFrames.length; i++) {
-        var textFrame = textFrames[i];
+	for (var i = 0; i < textFrames.length; i++) {
+		var textFrame = textFrames[i];
 
-        if (textFrame.selected &&
-            (textFrame.kind === AREA_TEXT || textFrame.kind === PATH_TEXT)) {
-            textPaths.push(textFrame.textPath);
-        }
-    }
+		if (
+			textFrame.selected &&
+			(textFrame.kind === AREA_TEXT || textFrame.kind === PATH_TEXT)
+		) {
+			textPaths.push(textFrame.textPath);
+		}
+	}
 
-    return textPaths;
+	return textPaths;
 }
 
 // ============================================================================
@@ -185,13 +188,13 @@ function getTextPathItems() {
 // ============================================================================
 
 if (!AIS.Document.hasDocument()) {
-    alert('No document\nOpen a document and try again');
+	alert("No document\nOpen a document and try again");
 } else if (!AIS.Document.hasSelection()) {
-    alert('No selection\nSelect anchor points with Direct Selection Tool');
+	alert("No selection\nSelect anchor points with Direct Selection Tool");
 } else {
-    try {
-        main();
-    } catch (e) {
-        AIS.Error.show('Shift Selected Anchor Points CW error', e);
-    }
+	try {
+		main();
+	} catch (e) {
+		AIS.Error.show("Shift Selected Anchor Points CW error", e);
+	}
 }

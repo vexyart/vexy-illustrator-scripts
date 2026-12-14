@@ -2,7 +2,7 @@
 
 **Purpose:** Scripts for exporting Illustrator artwork to various formats with customizable options and batch processing.
 
----
+______________________________________________________________________
 
 ## Production Scripts
 
@@ -11,6 +11,7 @@
 **Description:** Batch export artboards to PNG/JPEG with custom DPI settings and color space control.
 
 **Features:**
+
 - Export to PNG, JPEG, or both formats
 - Custom DPI selection (72, 150, 300, 600, custom)
 - Color space options (RGB, CMYK)
@@ -25,19 +26,21 @@
 - Settings persistence
 
 **Usage:**
+
 1. Open document with artboards
-2. Run script
-3. Choose export settings:
+1. Run script
+1. Choose export settings:
    - Format: PNG, JPEG, or both
    - DPI: 72 (web), 150 (print draft), 300 (print), 600 (high-res)
    - Color space: RGB or CMYK
    - Quality options (JPEG quality, anti-aliasing)
-4. Select artboards to export (current, all, or range)
-5. Choose output folder
-6. Set file naming pattern
-7. Click "Export"
+1. Select artboards to export (current, all, or range)
+1. Choose output folder
+1. Set file naming pattern
+1. Click "Export"
 
 **Common Workflows:**
+
 - **Web export:** PNG, 72 DPI, RGB, transparent → Optimized for web
 - **Print proofs:** JPEG, 150 DPI, CMYK → Quick client review
 - **Print-ready:** PNG, 300 DPI, CMYK → Professional printing
@@ -45,33 +48,37 @@
 - **Social media:** PNG, 72 DPI, RGB, specific dimensions → Platform optimization
 
 **DPI Guide:**
+
 - **72 DPI:** Web, screen display, email
 - **150 DPI:** Draft prints, quick proofs
 - **300 DPI:** Standard print quality (most commercial printing)
 - **600 DPI:** High-end printing, fine art, large format
 
 **File Naming Tokens:**
+
 - `{name}` - Artboard name
 - `{number}` - Artboard number (with zero-padding)
 - `{dpi}` - Export DPI value
 - `{format}` - File format (PNG/JPEG)
 - Example: `{name}_{dpi}dpi` → "Logo_300dpi.png"
 
----
+______________________________________________________________________
 
 ## Related Scripts
 
 **Export tools in other categories:**
+
 - **Favorites/ExportAsPDF.jsx** - Batch PDF export with presets
 - **Measurement/PhotoDimensionTool.jsx** - Add dimension annotations before export
 
 **Workflow Integration:**
-1. Use FitArtboardsToArtwork (Favorites) to size artboards
-2. Use AddMargins (Artboards) to add safety margins
-3. Use ExportWithDPI or ExportAsPDF to export
-4. Use BatchRenamer (Favorites) to organize exported files
 
----
+1. Use FitArtboardsToArtwork (Favorites) to size artboards
+1. Use AddMargins (Artboards) to add safety margins
+1. Use ExportWithDPI or ExportAsPDF to export
+1. Use BatchRenamer (Favorites) to organize exported files
+
+______________________________________________________________________
 
 ## Requirements
 
@@ -97,7 +104,7 @@
 - PNG with transparency takes longer than JPEG
 - Complex artwork (many effects, gradients) increases export time
 
----
+______________________________________________________________________
 
 ## Future Enhancements (Potential)
 
@@ -110,6 +117,6 @@
 - Automatic file compression
 - Export queue system
 
----
+______________________________________________________________________
 
 **License:** Apache 2.0 | See script header for details

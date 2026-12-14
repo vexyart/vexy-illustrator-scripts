@@ -1,6 +1,6 @@
 # AIS Library - Adobe Illustrator Scripts Framework
 
-**Version:** 1.0.1  
+**Version:** 1.0.1\
 **License:** MIT
 
 The AIS (Adobe Illustrator Scripts) library provides a unified framework for all production scripts in this repository. It ensures consistent behavior, error handling, and utility functions across 200+ scripts.
@@ -47,6 +47,7 @@ AIS.Error.log(scriptName, msg, err) // Log to temp file
 ```
 
 **Example:**
+
 ```javascript
 try {
     // Your code
@@ -66,6 +67,7 @@ AIS.Document.getActive()            // Get active document (null-safe)
 ```
 
 **Example:**
+
 ```javascript
 if (!AIS.Document.hasDocument()) {
     alert('No document\nOpen a document and try again');
@@ -83,6 +85,7 @@ AIS.Units.convert(value, from, to)  // Convert between units
 ```
 
 **Supported Units:**
+
 - `px` - Pixels (72 DPI)
 - `pt` - Points
 - `mm` - Millimeters
@@ -90,6 +93,7 @@ AIS.Units.convert(value, from, to)  // Convert between units
 - `in` - Inches
 
 **Example:**
+
 ```javascript
 var mm = AIS.Units.convert(72, 'pt', 'mm');  // 25.4
 var pt = AIS.Units.convert(1, 'in', 'pt');   // 72
@@ -97,6 +101,7 @@ var units = AIS.Units.get();                  // 'mm'
 ```
 
 **Conversion Factors:**
+
 - 1 inch = 72 points
 - 1 inch = 25.4 mm
 - 1 inch = 2.54 cm
@@ -112,6 +117,7 @@ AIS.JSON.parse(str)                 // Parse JSON string to object
 ```
 
 **Example:**
+
 ```javascript
 var config = {width: 100, height: 200};
 var json = AIS.JSON.stringify(config);     // '{"width":100,"height":200}'
@@ -119,6 +125,7 @@ var obj = AIS.JSON.parse(json);            // {width: 100, height: 200}
 ```
 
 **Features:**
+
 - Handles all JavaScript primitives
 - Supports nested objects and arrays
 - Safe error handling with try-catch
@@ -135,6 +142,7 @@ AIS.System.openURL(url)             // Open URL in browser
 ```
 
 **Example:**
+
 ```javascript
 if (AIS.System.isMac()) {
     // Mac-specific code
@@ -153,6 +161,7 @@ AIS.String.pad(str, length, char)   // Pad string to length
 ```
 
 **Example:**
+
 ```javascript
 var clean = AIS.String.trim('  hello  ');     // 'hello'
 var padded = AIS.String.pad('5', 3, '0');     // '005'
@@ -168,6 +177,7 @@ AIS.Number.isValid(value)           // Check if valid number
 ```
 
 **Example:**
+
 ```javascript
 var formatted = AIS.Number.format(3.14159, 2);  // '3.14'
 var valid = AIS.Number.isValid('123');          // true
@@ -258,21 +268,21 @@ function main() {
 ## Design Principles
 
 1. **Namespace Pollution Prevention:** All functions under `AIS` namespace
-2. **ES3 Compliance:** No ES6+ syntax (const, let, arrow functions, classes)
-3. **Null Safety:** Defensive checks for undefined/null values
-4. **User Feedback:** Clear error messages with actionable guidance
-5. **Cross-Platform:** Works on Mac and Windows
-6. **Backward Compatible:** Supports Illustrator CC 2012+
+1. **ES3 Compliance:** No ES6+ syntax (const, let, arrow functions, classes)
+1. **Null Safety:** Defensive checks for undefined/null values
+1. **User Feedback:** Clear error messages with actionable guidance
+1. **Cross-Platform:** Works on Mac and Windows
+1. **Backward Compatible:** Supports Illustrator CC 2012+
 
 ## Extending the Library
 
 When adding new utilities:
 
 1. **Add to existing namespace** (AIS.Units, AIS.String, etc.)
-2. **Follow ES3 syntax** strictly
-3. **Document with JSDoc** comments
-4. **Test on Illustrator** CC 2019+
-5. **Update this README** with new API
+1. **Follow ES3 syntax** strictly
+1. **Document with JSDoc** comments
+1. **Test on Illustrator** CC 2019+
+1. **Update this README** with new API
 
 ## Version History
 
@@ -286,6 +296,6 @@ When adding new utilities:
 - **[README.md](../README.md)** - Project overview and script catalog
 - **[CONTRIBUTING.md](../CONTRIBUTING.md)** - Contribution guidelines
 
----
+______________________________________________________________________
 
 **Questions?** Check the 200+ production scripts in this repository for real-world usage examples.

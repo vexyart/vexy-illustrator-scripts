@@ -1,4 +1,4 @@
-I have modified this: 
+I have modified this:
 
 ```jsx
 /**
@@ -247,7 +247,7 @@ function getDocumentUnitIndex() {
 }
 ```
 
-so it became this: 
+so it became this:
 
 ```jsx
 /**
@@ -494,4 +494,3 @@ if (!AIS.Document.hasDocument()) {
 ```
 
 You need to perform this type modification to all the .jsx scripts in this folder tree (recurse).
-

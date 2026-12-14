@@ -16,34 +16,38 @@
  * Modernized to use AIS library while preserving all functionality
  */
 
-
-
-
 //@target illustrator
-var c=File(Folder.myDocuments+"/Adobe Scripts/vexy-ville.ini");if(c.exists){c.open('r');var p=c.read();c.close();var l=File(p+".lib/core.jsx");if(l.exists)$.evalFile(l.fsName);}
-app.preferences.setBooleanPreference('ShowExternalJSXWarning', false);
+var c = File(Folder.myDocuments + "/Adobe Scripts/vexy-ville.ini");
+if (c.exists) {
+	c.open("r");
+	var p = c.read();
+	c.close();
+	var l = File(p + ".lib/core.jsx");
+	if (l.exists) $.evalFile(l.fsName);
+}
+app.preferences.setBooleanPreference("ShowExternalJSXWarning", false);
 
 // ============================================================================
 // MAIN FUNCTION
 // ============================================================================
 
 function main() {
-    var selection = app.activeDocument.selection;
-    var defaultColor = 0xF96163; // Default pink color
+	var selection = app.activeDocument.selection;
+	var defaultColor = 0xf96163; // Default pink color
 
-    // Show color picker
-    var selectedColor = $.colorPicker(defaultColor);
+	// Show color picker
+	var selectedColor = $.colorPicker(defaultColor);
 
-    // User cancelled color picker
-    if (selectedColor === -1) {
-        return;
-    }
+	// User cancelled color picker
+	if (selectedColor === -1) {
+		return;
+	}
 
-    // Convert hex color to RGB
-    var rgbColor = hexToRGB(selectedColor);
+	// Convert hex color to RGB
+	var rgbColor = hexToRGB(selectedColor);
 
-    // Apply color to layers of selected objects
-    applyColorToLayers(selection, rgbColor);
+	// Apply color to layers of selected objects
+	applyColorToLayers(selection, rgbColor);
 }
 
 // ============================================================================
@@ -56,16 +60,16 @@ function main() {
  * @returns {RGBColor} RGB color object
  */
 function hexToRGB(hex) {
-    var r = hex >> 16;
-    var g = (hex & 0x00ff00) >> 8;
-    var b = hex & 0xff;
+	var r = hex >> 16;
+	var g = (hex & 0x00ff00) >> 8;
+	var b = hex & 0xff;
 
-    var color = new RGBColor();
-    color.red = r;
-    color.green = g;
-    color.blue = b;
+	var color = new RGBColor();
+	color.red = r;
+	color.green = g;
+	color.blue = b;
 
-    return color;
+	return color;
 }
 
 /**
@@ -74,18 +78,18 @@ function hexToRGB(hex) {
  * @param {RGBColor} color - RGB color to apply
  */
 function applyColorToLayers(selection, color) {
-    var processedLayers = {};
+	var processedLayers = {};
 
-    for (var i = 0; i < selection.length; i++) {
-        var item = selection[i];
-        var layerName = item.layer.name;
+	for (var i = 0; i < selection.length; i++) {
+		var item = selection[i];
+		var layerName = item.layer.name;
 
-        // Avoid processing the same layer multiple times
-        if (!processedLayers[layerName]) {
-            item.layer.color = color;
-            processedLayers[layerName] = true;
-        }
-    }
+		// Avoid processing the same layer multiple times
+		if (!processedLayers[layerName]) {
+			item.layer.color = color;
+			processedLayers[layerName] = true;
+		}
+	}
 }
 
 // ============================================================================
@@ -97,7 +101,7 @@ function applyColorToLayers(selection, color) {
 // ============================================================================
 
 try {
-    main();
+	main();
 } catch (e) {
-    AIS.Error.show('Script error', e);
+	AIS.Error.show("Script error", e);
 }

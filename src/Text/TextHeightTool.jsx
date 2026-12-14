@@ -19,34 +19,36 @@
  * Modernized to use AIS library, English-only UI, and improved workflow
  */
 
-
-
-
 //@target illustrator
-var c=File(Folder.myDocuments+"/Adobe Scripts/vexy-ville.ini");if(c.exists){c.open('r');var p=c.read();c.close();var l=File(p+".lib/core.jsx");if(l.exists)$.evalFile(l.fsName);}
-app.preferences.setBooleanPreference('ShowExternalJSXWarning', false);
+var c = File(Folder.myDocuments + "/Adobe Scripts/vexy-ville.ini");
+if (c.exists) {
+	c.open("r");
+	var p = c.read();
+	c.close();
+	var l = File(p + ".lib/core.jsx");
+	if (l.exists) $.evalFile(l.fsName);
+}
+app.preferences.setBooleanPreference("ShowExternalJSXWarning", false);
 
 // ============================================================================
 // ENTRY POINT
 // ============================================================================
-
-
 
 // ============================================================================
 // CONFIGURATION
 // ============================================================================
 
 var CFG = {
-    scriptName: 'Text Height Tool',
-    scriptVersion: '1.0.0',
-    testChar: 'H',  // Character used for height measurement
-    units: ['mm', 'inches', 'pixels']
+	scriptName: "Text Height Tool",
+	scriptVersion: "1.0.0",
+	testChar: "H", // Character used for height measurement
+	units: ["mm", "inches", "pixels"],
 };
 
 // Global state
 var currentHeight = 0;
 var currentHeightPx = 0;
-var currentUnit = '';
+var currentUnit = "";
 var currentUnitCoeff = 1;
 
 // ============================================================================
@@ -54,34 +56,34 @@ var currentUnitCoeff = 1;
 // ============================================================================
 
 function main() {
-    var doc = app.activeDocument;
-    var textFrame = doc.selection[0];
+	var doc = app.activeDocument;
+	var textFrame = doc.selection[0];
 
-    // Get current text unit preferences
-    var textUnitPref = app.preferences.getIntegerPreference('text/units');
-    var unitInfo = decodeTextUnit(textUnitPref);
-    currentUnit = unitInfo.text;
-    currentUnitCoeff = unitInfo.coeff;
+	// Get current text unit preferences
+	var textUnitPref = app.preferences.getIntegerPreference("text/units");
+	var unitInfo = decodeTextUnit(textUnitPref);
+	currentUnit = unitInfo.text;
+	currentUnitCoeff = unitInfo.coeff;
 
-    // Measure current height
-    var measurement = measureTextHeight(textFrame);
-    currentHeightPx = measurement.heightPx;
-    currentHeight = measurement.height;
+	// Measure current height
+	var measurement = measureTextHeight(textFrame);
+	currentHeightPx = measurement.heightPx;
+	currentHeight = measurement.height;
 
-    // Show dialog 1: Current height + target height input
-    var targetHeight = showHeightDialog();
+	// Show dialog 1: Current height + target height input
+	var targetHeight = showHeightDialog();
 
-    if (targetHeight !== null && targetHeight.value !== '') {
-        // Calculate scale factor
-        var scalePercent = calculateScaleFactor(
-            currentHeightPx,
-            targetHeight.value,
-            targetHeight.unit
-        );
+	if (targetHeight !== null && targetHeight.value !== "") {
+		// Calculate scale factor
+		var scalePercent = calculateScaleFactor(
+			currentHeightPx,
+			targetHeight.value,
+			targetHeight.unit,
+		);
 
-        // Show dialog 2: Scale factor + apply/copy options
-        showTransformDialog(scalePercent, targetHeight, textFrame);
-    }
+		// Show dialog 2: Scale factor + apply/copy options
+		showTransformDialog(scalePercent, targetHeight, textFrame);
+	}
 }
 
 // ============================================================================
@@ -94,25 +96,25 @@ function main() {
  * @returns {Object} Object with heightPx and height properties
  */
 function measureTextHeight(textFrame) {
-    // Duplicate text frame
-    var tempText = textFrame.duplicate();
-    tempText.contents = CFG.testChar;
+	// Duplicate text frame
+	var tempText = textFrame.duplicate();
+	tempText.contents = CFG.testChar;
 
-    // Create vectorized version
-    var vectorized = tempText.duplicate().createOutline();
+	// Create vectorized version
+	var vectorized = tempText.duplicate().createOutline();
 
-    // Measure vectorized height
-    var heightPx = vectorized.height;
-    var height = heightPx / currentUnitCoeff;
+	// Measure vectorized height
+	var heightPx = vectorized.height;
+	var height = heightPx / currentUnitCoeff;
 
-    // Clean up temporary objects
-    tempText.remove();
-    vectorized.remove();
+	// Clean up temporary objects
+	tempText.remove();
+	vectorized.remove();
 
-    return {
-        heightPx: heightPx,
-        height: height
-    };
+	return {
+		heightPx: heightPx,
+		height: height,
+	};
 }
 
 // ============================================================================
@@ -124,64 +126,73 @@ function measureTextHeight(textFrame) {
  * @returns {Object|null} Target height object with value and unit, or null if cancelled
  */
 function showHeightDialog() {
-    var dialog = new Window('dialog');
-    dialog.text = CFG.scriptName;
-    dialog.orientation = 'column';
-    dialog.alignChildren = ['left', 'top'];
-    dialog.spacing = 10;
-    dialog.margins = 16;
+	var dialog = new Window("dialog");
+	dialog.text = CFG.scriptName;
+	dialog.orientation = "column";
+	dialog.alignChildren = ["left", "top"];
+	dialog.spacing = 10;
+	dialog.margins = 16;
 
-    // Current height display
-    var currentHeightText = dialog.add('statictext', undefined,
-        'Physical height of selected text:\n' +
-        currentHeight.toFixed(2) + ' ' + currentUnit,
-        {multiline: true}
-    );
-    currentHeightText.preferredSize.width = 300;
+	// Current height display
+	var currentHeightText = dialog.add(
+		"statictext",
+		undefined,
+		"Physical height of selected text:\n" +
+			currentHeight.toFixed(2) +
+			" " +
+			currentUnit,
+		{ multiline: true },
+	);
+	currentHeightText.preferredSize.width = 300;
 
-    dialog.add('panel', undefined, '').preferredSize = [300, 2];
+	dialog.add("panel", undefined, "").preferredSize = [300, 2];
 
-    // Target height input
-    var targetLabel = dialog.add('statictext', undefined,
-        'Calculate scale for target height:',
-        {multiline: true}
-    );
-    targetLabel.preferredSize.width = 300;
+	// Target height input
+	var targetLabel = dialog.add(
+		"statictext",
+		undefined,
+		"Calculate scale for target height:",
+		{ multiline: true },
+	);
+	targetLabel.preferredSize.width = 300;
 
-    var targetGroup = dialog.add('group');
-    targetGroup.orientation = 'row';
-    targetGroup.alignChildren = ['left', 'center'];
+	var targetGroup = dialog.add("group");
+	targetGroup.orientation = "row";
+	targetGroup.alignChildren = ["left", "center"];
 
-    var targetInput = targetGroup.add('edittext', undefined, '');
-    targetInput.characters = 8;
-    targetInput.helpTip = 'Enter target height for capital "' + CFG.testChar + '"';
+	var targetInput = targetGroup.add("edittext", undefined, "");
+	targetInput.characters = 8;
+	targetInput.helpTip =
+		'Enter target height for capital "' + CFG.testChar + '"';
 
-    var unitList = targetGroup.add('dropdownlist', undefined, CFG.units);
-    unitList.selection = 0; // mm by default
-    unitList.preferredSize.width = 80;
+	var unitList = targetGroup.add("dropdownlist", undefined, CFG.units);
+	unitList.selection = 0; // mm by default
+	unitList.preferredSize.width = 80;
 
-    // Button group
-    var buttonGroup = dialog.add('group');
-    buttonGroup.orientation = 'row';
-    buttonGroup.alignChildren = ['center', 'center'];
+	// Button group
+	var buttonGroup = dialog.add("group");
+	buttonGroup.orientation = "row";
+	buttonGroup.alignChildren = ["center", "center"];
 
-    var okBtn = buttonGroup.add('button', undefined, 'Calculate', {name: 'ok'});
-    var cancelBtn = buttonGroup.add('button', undefined, 'Cancel', {name: 'cancel'});
+	var okBtn = buttonGroup.add("button", undefined, "Calculate", { name: "ok" });
+	var cancelBtn = buttonGroup.add("button", undefined, "Cancel", {
+		name: "cancel",
+	});
 
-    dialog.center();
+	dialog.center();
 
-    if (dialog.show() === 1) {
-        var value = targetInput.text.replace(/[^0-9.]/g, '');
-        if (value !== '') {
-            return {
-                value: parseFloat(value),
-                unit: unitList.selection.text,
-                unitIndex: unitList.selection.index
-            };
-        }
-    }
+	if (dialog.show() === 1) {
+		var value = targetInput.text.replace(/[^0-9.]/g, "");
+		if (value !== "") {
+			return {
+				value: parseFloat(value),
+				unit: unitList.selection.text,
+				unitIndex: unitList.selection.index,
+			};
+		}
+	}
 
-    return null;
+	return null;
 }
 
 // ============================================================================
@@ -195,79 +206,93 @@ function showHeightDialog() {
  * @param {TextFrame} textFrame - Original text frame
  */
 function showTransformDialog(scalePercent, targetHeight, textFrame) {
-    var dialog = new Window('dialog');
-    dialog.text = 'Scale Factor';
-    dialog.orientation = 'column';
-    dialog.alignChildren = ['left', 'top'];
-    dialog.spacing = 10;
-    dialog.margins = 16;
+	var dialog = new Window("dialog");
+	dialog.text = "Scale Factor";
+	dialog.orientation = "column";
+	dialog.alignChildren = ["left", "top"];
+	dialog.spacing = 10;
+	dialog.margins = 16;
 
-    // Scale factor display
-    var infoText = dialog.add('statictext', undefined,
-        'Scale percentage to resize text\n' +
-        'based on height of ' + targetHeight.value + ' ' + targetHeight.unit + ':',
-        {multiline: true}
-    );
-    infoText.preferredSize.width = 320;
+	// Scale factor display
+	var infoText = dialog.add(
+		"statictext",
+		undefined,
+		"Scale percentage to resize text\n" +
+			"based on height of " +
+			targetHeight.value +
+			" " +
+			targetHeight.unit +
+			":",
+		{ multiline: true },
+	);
+	infoText.preferredSize.width = 320;
 
-    var scaleGroup = dialog.add('group');
-    scaleGroup.orientation = 'row';
-    scaleGroup.alignChildren = ['left', 'center'];
-    scaleGroup.spacing = 5;
+	var scaleGroup = dialog.add("group");
+	scaleGroup.orientation = "row";
+	scaleGroup.alignChildren = ["left", "center"];
+	scaleGroup.spacing = 5;
 
-    var scaleInput = scaleGroup.add('edittext', undefined, scalePercent.toFixed(2));
-    scaleInput.characters = 10;
-    scaleInput.helpTip = 'Scale factor (editable)';
+	var scaleInput = scaleGroup.add(
+		"edittext",
+		undefined,
+		scalePercent.toFixed(2),
+	);
+	scaleInput.characters = 10;
+	scaleInput.helpTip = "Scale factor (editable)";
 
-    scaleGroup.add('statictext', undefined, '%');
+	scaleGroup.add("statictext", undefined, "%");
 
-    dialog.add('panel', undefined, '').preferredSize = [320, 2];
+	dialog.add("panel", undefined, "").preferredSize = [320, 2];
 
-    // Instructions
-    var instructionText = dialog.add('statictext', undefined,
-        'Click "Apply" to transform the selected text,\n' +
-        'or "Copy" to copy the percentage to clipboard.',
-        {multiline: true}
-    );
-    instructionText.preferredSize.width = 320;
+	// Instructions
+	var instructionText = dialog.add(
+		"statictext",
+		undefined,
+		'Click "Apply" to transform the selected text,\n' +
+			'or "Copy" to copy the percentage to clipboard.',
+		{ multiline: true },
+	);
+	instructionText.preferredSize.width = 320;
 
-    // Button group
-    var buttonGroup = dialog.add('group');
-    buttonGroup.orientation = 'row';
-    buttonGroup.alignChildren = ['center', 'center'];
+	// Button group
+	var buttonGroup = dialog.add("group");
+	buttonGroup.orientation = "row";
+	buttonGroup.alignChildren = ["center", "center"];
 
-    var applyBtn = buttonGroup.add('button', undefined, 'Apply');
-    var copyBtn = buttonGroup.add('button', undefined, 'Copy', {name: 'cancel'});
+	var applyBtn = buttonGroup.add("button", undefined, "Apply");
+	var copyBtn = buttonGroup.add("button", undefined, "Copy", {
+		name: "cancel",
+	});
 
-    // Apply button handler
-    applyBtn.onClick = function() {
-        var scale = parseFloat(scaleInput.text);
-        if (!isNaN(scale) && scale > 0) {
-            try {
-                app.activeDocument.selection[0].resize(scale, scale);
-                alert('Transformation applied\n' + scale.toFixed(2) + '% scale');
-            } catch (err) {
-                alert('Error applying transformation\n' + err.message);
-            }
-        } else {
-            alert('Invalid scale value\nPlease enter a positive number');
-            return;
-        }
-        dialog.close();
-    };
+	// Apply button handler
+	applyBtn.onClick = function () {
+		var scale = parseFloat(scaleInput.text);
+		if (!isNaN(scale) && scale > 0) {
+			try {
+				app.activeDocument.selection[0].resize(scale, scale);
+				alert("Transformation applied\n" + scale.toFixed(2) + "% scale");
+			} catch (err) {
+				alert("Error applying transformation\n" + err.message);
+			}
+		} else {
+			alert("Invalid scale value\nPlease enter a positive number");
+			return;
+		}
+		dialog.close();
+	};
 
-    // Copy button handler
-    copyBtn.onClick = function() {
-        var scale = parseFloat(scaleInput.text);
-        if (!isNaN(scale)) {
-            copyToClipboard(scale.toFixed(2));
-            alert('Copied to clipboard\n' + scale.toFixed(2) + '%');
-        }
-        dialog.close();
-    };
+	// Copy button handler
+	copyBtn.onClick = function () {
+		var scale = parseFloat(scaleInput.text);
+		if (!isNaN(scale)) {
+			copyToClipboard(scale.toFixed(2));
+			alert("Copied to clipboard\n" + scale.toFixed(2) + "%");
+		}
+		dialog.close();
+	};
 
-    dialog.center();
-    dialog.show();
+	dialog.center();
+	dialog.show();
 }
 
 // ============================================================================
@@ -282,9 +307,9 @@ function showTransformDialog(scalePercent, targetHeight, textFrame) {
  * @returns {Number} Scale factor as percentage
  */
 function calculateScaleFactor(currentHeightPx, targetValue, targetUnit) {
-    var targetPx = convertToPixels(targetValue, targetUnit);
-    var scalePercent = (targetPx * 100) / currentHeightPx;
-    return scalePercent;
+	var targetPx = convertToPixels(targetValue, targetUnit);
+	var scalePercent = (targetPx * 100) / currentHeightPx;
+	return scalePercent;
 }
 
 /**
@@ -295,16 +320,16 @@ function calculateScaleFactor(currentHeightPx, targetValue, targetUnit) {
  * @returns {Number} Value in pixels (points)
  */
 function convertToPixels(value, unit) {
-    switch (unit) {
-        case 'mm':
-            return AIS.Units.convert(value, 'mm', 'pt');
-        case 'inches':
-            return AIS.Units.convert(value, 'in', 'pt');
-        case 'pixels':
-            return value;
-        default:
-            return value;
-    }
+	switch (unit) {
+		case "mm":
+			return AIS.Units.convert(value, "mm", "pt");
+		case "inches":
+			return AIS.Units.convert(value, "in", "pt");
+		case "pixels":
+			return value;
+		default:
+			return value;
+	}
 }
 
 /**
@@ -314,18 +339,18 @@ function convertToPixels(value, unit) {
  * @returns {Object} Object with coeff and text properties
  */
 function decodeTextUnit(unitPref) {
-    switch (unitPref) {
-        case 0:  // Inches
-            return {coeff: AIS.Units.convert(1, 'in', 'pt'), text: 'inches'};
-        case 1:  // Millimeters
-            return {coeff: AIS.Units.convert(1, 'mm', 'pt'), text: 'mm'};
-        case 2:  // Points
-            return {coeff: 1, text: 'points'};
-        case 6:  // Pixels
-            return {coeff: 1, text: 'pixels'};
-        default:
-            return {coeff: 1, text: 'pixels'};
-    }
+	switch (unitPref) {
+		case 0: // Inches
+			return { coeff: AIS.Units.convert(1, "in", "pt"), text: "inches" };
+		case 1: // Millimeters
+			return { coeff: AIS.Units.convert(1, "mm", "pt"), text: "mm" };
+		case 2: // Points
+			return { coeff: 1, text: "points" };
+		case 6: // Pixels
+			return { coeff: 1, text: "pixels" };
+		default:
+			return { coeff: 1, text: "pixels" };
+	}
 }
 
 // ============================================================================
@@ -337,16 +362,16 @@ function decodeTextUnit(unitPref) {
  * @param {String} text - Text to copy
  */
 function copyToClipboard(text) {
-    try {
-        var tempText = app.activeDocument.textFrames.add();
-        tempText.contents = text;
-        app.selection = [];
-        tempText.selected = true;
-        app.copy();
-        tempText.remove();
-    } catch (err) {
-        // Silent fail - clipboard operations can be flaky
-    }
+	try {
+		var tempText = app.activeDocument.textFrames.add();
+		tempText.contents = text;
+		app.selection = [];
+		tempText.selected = true;
+		app.copy();
+		tempText.remove();
+	} catch (err) {
+		// Silent fail - clipboard operations can be flaky
+	}
 }
 
 // ============================================================================
@@ -354,7 +379,7 @@ function copyToClipboard(text) {
 // ============================================================================
 
 try {
-    main();
+	main();
 } catch (e) {
-    AIS.Error.show('Text Height Tool error', e);
+	AIS.Error.show("Text Height Tool error", e);
 }

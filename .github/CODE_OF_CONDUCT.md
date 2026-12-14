@@ -22,6 +22,7 @@ Examples of behavior that contributes to a positive environment:
 - **Professional Conduct:** Demonstrating professionalism in all interactions
 
 **In Practice:**
+
 - Code reviews focus on the code, not the person
 - Disagreements are handled with respect and evidence
 - Beginners are welcomed and supported
@@ -39,6 +40,7 @@ Examples of unacceptable behavior:
 - **Inappropriate Conduct:** Other conduct which could reasonably be considered inappropriate in a professional setting
 
 **Specific to Our Community:**
+
 - Submitting malicious code or scripts
 - Deliberately introducing bugs or vulnerabilities
 - Ignoring ES3 compliance requirements after being informed
@@ -52,6 +54,7 @@ Examples of unacceptable behavior:
 While maintaining respectful interactions, we also uphold technical standards:
 
 **Required:**
+
 - ES3 compliance (no const, let, arrow functions, classes)
 - Following AIS framework conventions
 - Testing changes in Adobe Illustrator before submission
@@ -59,6 +62,7 @@ While maintaining respectful interactions, we also uphold technical standards:
 - Respecting existing code structure and patterns
 
 **Discouraged:**
+
 - Submitting untested code
 - Ignoring contribution guidelines
 - Making breaking changes without discussion
@@ -66,6 +70,7 @@ While maintaining respectful interactions, we also uphold technical standards:
 - Hardcoding values instead of using configuration
 
 **Process:**
+
 - If someone submits non-compliant code, provide constructive feedback
 - Point to documentation and examples
 - Offer to help with corrections
@@ -104,6 +109,7 @@ Instances of abusive, harassing, or otherwise unacceptable behavior may be repor
 All complaints will be reviewed and investigated promptly and fairly.
 
 **What to Include:**
+
 - Your contact information
 - Description of the incident
 - Date and location (URL, commit, issue number, etc.)
@@ -112,6 +118,7 @@ All complaints will be reviewed and investigated promptly and fairly.
 - Whether you've attempted to resolve the issue directly
 
 **Confidentiality:**
+
 - Reports are handled confidentially
 - Details are only shared with those who need to know
 - Reporters' identities are protected
@@ -128,6 +135,7 @@ Community leaders will follow these Community Impact Guidelines in determining c
 **Consequence:** A private, written warning from community leaders, providing clarity around the nature of the violation and an explanation of why the behavior was inappropriate. A public apology may be requested.
 
 **Example:**
+
 - Unconstructive criticism in code review
 - Minor unprofessional comment
 - First-time minor infraction
@@ -139,6 +147,7 @@ Community leaders will follow these Community Impact Guidelines in determining c
 **Consequence:** A warning with consequences for continued behavior. No interaction with the people involved, including unsolicited interaction with those enforcing the Code of Conduct, for a specified period of time. This includes avoiding interactions in community spaces as well as external channels like social media. Violating these terms may lead to a temporary or permanent ban.
 
 **Example:**
+
 - Repeated unconstructive behavior after correction
 - Ignoring technical standards after multiple requests
 - Pattern of disrespectful comments
@@ -150,6 +159,7 @@ Community leaders will follow these Community Impact Guidelines in determining c
 **Consequence:** A temporary ban from any sort of interaction or public communication with the community for a specified period of time. No public or private interaction with the people involved, including unsolicited interaction with those enforcing the Code of Conduct, is allowed during this period. Violating these terms may lead to a permanent ban.
 
 **Example:**
+
 - Serious harassment or threats
 - Deliberately submitting malicious code
 - Sustained pattern of violations after warning
@@ -161,6 +171,7 @@ Community leaders will follow these Community Impact Guidelines in determining c
 **Consequence:** A permanent ban from any sort of public interaction within the community.
 
 **Example:**
+
 - Repeated serious violations
 - Severe harassment or threats
 - Intentional security vulnerabilities
@@ -171,22 +182,24 @@ Community leaders will follow these Community Impact Guidelines in determining c
 If you believe you've been unfairly sanctioned:
 
 1. **Contact:** Email conduct@vexy.art with subject "[APPEAL]"
-2. **Provide:** Your account of the situation and why you believe the sanction was unfair
-3. **Timeline:** Appeals are reviewed within 14 days
-4. **Decision:** Final decision communicated via email
-5. **Final:** Appeal decisions are final and binding
+1. **Provide:** Your account of the situation and why you believe the sanction was unfair
+1. **Timeline:** Appeals are reviewed within 14 days
+1. **Decision:** Final decision communicated via email
+1. **Final:** Appeal decisions are final and binding
 
 ## Project-Specific Guidelines
 
 ### For Contributors
 
 **When Submitting Code:**
+
 - Follow the contribution guidelines in CONTRIBUTING.md
 - Test your changes before submitting
 - Respond to code review feedback professionally
 - Accept that maintainers have final say on what's merged
 
 **When Reviewing Code:**
+
 - Focus on the code, not the person
 - Provide specific, actionable feedback
 - Link to relevant documentation
@@ -194,6 +207,7 @@ If you believe you've been unfairly sanctioned:
 - Be patient with newcomers
 
 **When Discussing Issues:**
+
 - Stay on topic
 - Provide evidence for claims
 - Respect maintainers' decisions
@@ -203,6 +217,7 @@ If you believe you've been unfairly sanctioned:
 ### For Maintainers
 
 **When Reviewing Contributions:**
+
 - Respond within reasonable timeframe
 - Provide clear feedback
 - Explain rejection reasons
@@ -210,6 +225,7 @@ If you believe you've been unfairly sanctioned:
 - Help improve submissions rather than just rejecting
 
 **When Enforcing Standards:**
+
 - Apply rules consistently
 - Explain technical requirements
 - Provide examples and documentation
@@ -220,24 +236,20 @@ If you believe you've been unfairly sanctioned:
 
 This Code of Conduct is adapted from the [Contributor Covenant][homepage], version 2.1, available at [https://www.contributor-covenant.org/version/2/1/code_of_conduct.html][v2.1].
 
-Community Impact Guidelines were inspired by [Mozilla's code of conduct enforcement ladder][Mozilla CoC].
+Community Impact Guidelines were inspired by [Mozilla's code of conduct enforcement ladder][mozilla coc].
 
-For answers to common questions about this code of conduct, see the FAQ at [https://www.contributor-covenant.org/faq][FAQ]. Translations are available at [https://www.contributor-covenant.org/translations][translations].
-
-[homepage]: https://www.contributor-covenant.org
-[v2.1]: https://www.contributor-covenant.org/version/2/1/code_of_conduct.html
-[Mozilla CoC]: https://github.com/mozilla/diversity
-[FAQ]: https://www.contributor-covenant.org/faq
-[translations]: https://www.contributor-covenant.org/translations
+For answers to common questions about this code of conduct, see the FAQ at [https://www.contributor-covenant.org/faq][faq]. Translations are available at [https://www.contributor-covenant.org/translations][translations].
 
 ## Updates
 
 This Code of Conduct may be updated periodically. Major changes will be announced via:
+
 - Repository announcements
 - CHANGELOG.md entries
 - Email to active contributors
 
 **Version History:**
+
 - **1.0.0** (2025-10-27): Initial Code of Conduct based on Contributor Covenant 2.1
 
 ## Contact
@@ -247,9 +259,15 @@ This Code of Conduct may be updated periodically. Major changes will be announce
 **General Support:** https://github.com/vexy/illustrator-scripts/issues
 **Technical Questions:** Use GitHub Discussions
 
----
+______________________________________________________________________
 
 **Last Updated:** 2025-10-27
 **Version:** 1.0.0
 
 Thank you for helping make Vexy Illustrator Scripts a welcoming community.
+
+[faq]: https://www.contributor-covenant.org/faq
+[homepage]: https://www.contributor-covenant.org
+[mozilla coc]: https://github.com/mozilla/diversity
+[translations]: https://www.contributor-covenant.org/translations
+[v2.1]: https://www.contributor-covenant.org/version/2/1/code_of_conduct.html

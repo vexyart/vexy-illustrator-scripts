@@ -29,78 +29,86 @@
  * @compatibility Adobe Illustrator CS6+ (version 16+)
  */
 
-
-
-
 //@target illustrator
-var c=File(Folder.myDocuments+"/Adobe Scripts/vexy-ville.ini");if(c.exists){c.open('r');var p=c.read();c.close();var l=File(p+".lib/core.jsx");if(l.exists)$.evalFile(l.fsName);}
-app.preferences.setBooleanPreference('ShowExternalJSXWarning', false);
+var c = File(Folder.myDocuments + "/Adobe Scripts/vexy-ville.ini");
+if (c.exists) {
+	c.open("r");
+	var p = c.read();
+	c.close();
+	var l = File(p + ".lib/core.jsx");
+	if (l.exists) $.evalFile(l.fsName);
+}
+app.preferences.setBooleanPreference("ShowExternalJSXWarning", false);
 
 $.localize = true;
-
-
 
 // ============================================================================
 // CONFIGURATION
 // ============================================================================
 var CFG = {
-    aiVers: parseInt(app.version),
-    actionSet: 'Trim-Mask',
-    actionName: 'Trim-Mask',
-    actionPath: Folder.myDocuments + '/Adobe Scripts/',
-    saveMask: true,         // Save filled mask path when trimming
-    fullScreenThreshold: 10 // Enable full-screen mode when clip groups > this
+	aiVers: parseInt(app.version),
+	actionSet: "Trim-Mask",
+	actionName: "Trim-Mask",
+	actionPath: Folder.myDocuments + "/Adobe Scripts/",
+	saveMask: true, // Save filled mask path when trimming
+	fullScreenThreshold: 10, // Enable full-screen mode when clip groups > this
 };
 
 var ITEM_ATTR = {
-    mOpacity: 100,
-    mBlending: BlendModes.NORMAL
+	mOpacity: 100,
+	mBlending: BlendModes.NORMAL,
 };
 
 // ============================================================================
 // MAIN FUNCTION
 // ============================================================================
 function main() {
-    var doc = app.activeDocument;
-    var userView = doc.views[0].screenMode;
-    var userInteraction = app.userInteractionLevel;
+	var doc = app.activeDocument;
+	var userView = doc.views[0].screenMode;
+	var userInteraction = app.userInteractionLevel;
 
-    // Suppress dialogs during processing
-    app.userInteractionLevel = UserInteractionLevel.DONTDISPLAYALERTS;
+	// Suppress dialogs during processing
+	app.userInteractionLevel = UserInteractionLevel.DONTDISPLAYALERTS;
 
-    // Create action folder if needed
-    var folder = new Folder(CFG.actionPath);
-    if (!folder.exists) folder.create();
+	// Create action folder if needed
+	var folder = new Folder(CFG.actionPath);
+	if (!folder.exists) folder.create();
 
-    // Generate Pathfinder Crop action
-    var actionStr = buildPathfinderCropAction();
-    createAction(actionStr, CFG.actionSet, CFG.actionPath);
+	// Generate Pathfinder Crop action
+	var actionStr = buildPathfinderCropAction();
+	createAction(actionStr, CFG.actionSet, CFG.actionPath);
 
-    // Collect clipping groups
-    if (selection.length === 0) {
-        app.executeMenuCommand('selectall');
-    }
+	// Collect clipping groups
+	if (selection.length === 0) {
+		app.executeMenuCommand("selectall");
+	}
 
-    var groups = collectGroups(selection);
-    var clipCount = countClipGroups(groups);
+	var groups = collectGroups(selection);
+	var clipCount = countClipGroups(groups);
 
-    // Enable full-screen for large operations
-    if (clipCount > CFG.fullScreenThreshold) {
-        doc.views[0].screenMode = ScreenMode.FULLSCREEN;
-    }
+	// Enable full-screen for large operations
+	if (clipCount > CFG.fullScreenThreshold) {
+		doc.views[0].screenMode = ScreenMode.FULLSCREEN;
+	}
 
-    // Process all clipping groups
-    try {
-        processGroups(groups, ITEM_ATTR, CFG.saveMask, CFG.actionSet, CFG.actionName);
-    } catch (e) {
-        // Silently handle processing errors
-    }
+	// Process all clipping groups
+	try {
+		processGroups(
+			groups,
+			ITEM_ATTR,
+			CFG.saveMask,
+			CFG.actionSet,
+			CFG.actionName,
+		);
+	} catch (e) {
+		// Silently handle processing errors
+	}
 
-    // Cleanup
-    app.unloadAction(CFG.actionSet, '');
-    deselectAll();
-    doc.views[0].screenMode = userView;
-    app.userInteractionLevel = userInteraction;
+	// Cleanup
+	app.unloadAction(CFG.actionSet, "");
+	deselectAll();
+	doc.views[0].screenMode = userView;
+	app.userInteractionLevel = userInteraction;
 }
 
 // ============================================================================
@@ -112,38 +120,38 @@ function main() {
  * @returns {String} Action file content
  */
 function buildPathfinderCropAction() {
-    return [
-        '   /version 3',
-        '/name [' + CFG.actionSet.length + ' ' + stringToHex(CFG.actionSet) + ']',
-        '/actionCount 1',
-        '/action-1 {',
-        '/name [' + CFG.actionName.length + ' ' + stringToHex(CFG.actionName) + ']',
-        '  /keyIndex 0',
-        '  /colorIndex 0',
-        '  /isOpen 1',
-        '  /eventCount 1',
-        '  /event-1 {',
-        '    /useRulersIn1stQuadrant 0',
-        '    /internalName (ai_plugin_pathfinder)',
-        '    /localizedName [ 10',
-        '      5061746866696e646572',
-        '    ]',
-        '   /isOpen 0',
-        '    /isOn 1',
-        '    /hasDialog 0',
-        '    /parameterCount 1',
-        '    /parameter-1 {',
-        '      /key 1851878757',
-        '      /showInPalette 4294967295',
-        '      /type (enumerated)',
-        '      /name [ 4',
-        '        43726f70',
-        '      ]',
-        '      /value 9',
-        '    }',
-        '  }',
-        '}'
-    ].join('');
+	return [
+		"   /version 3",
+		"/name [" + CFG.actionSet.length + " " + stringToHex(CFG.actionSet) + "]",
+		"/actionCount 1",
+		"/action-1 {",
+		"/name [" + CFG.actionName.length + " " + stringToHex(CFG.actionName) + "]",
+		"  /keyIndex 0",
+		"  /colorIndex 0",
+		"  /isOpen 1",
+		"  /eventCount 1",
+		"  /event-1 {",
+		"    /useRulersIn1stQuadrant 0",
+		"    /internalName (ai_plugin_pathfinder)",
+		"    /localizedName [ 10",
+		"      5061746866696e646572",
+		"    ]",
+		"   /isOpen 0",
+		"    /isOn 1",
+		"    /hasDialog 0",
+		"    /parameterCount 1",
+		"    /parameter-1 {",
+		"      /key 1851878757",
+		"      /showInPalette 4294967295",
+		"      /type (enumerated)",
+		"      /name [ 4",
+		"        43726f70",
+		"      ]",
+		"      /value 9",
+		"    }",
+		"  }",
+		"}",
+	].join("");
 }
 
 /**
@@ -153,12 +161,12 @@ function buildPathfinderCropAction() {
  * @param {String} path - Action folder path
  */
 function createAction(str, set, path) {
-    var file = new File(path + '/' + set + '.aia');
-    file.open('w');
-    file.write(str);
-    file.close();
-    app.loadAction(file);
-    file.remove();
+	var file = new File(path + "/" + set + ".aia");
+	file.open("w");
+	file.write(str);
+	file.close();
+	app.loadAction(file);
+	file.remove();
 }
 
 /**
@@ -167,9 +175,9 @@ function createAction(str, set, path) {
  * @returns {String} Hex representation
  */
 function stringToHex(str) {
-    return str.replace(/./g, function(char) {
-        return char.charCodeAt(0).toString(16);
-    });
+	return str.replace(/./g, function (char) {
+		return char.charCodeAt(0).toString(16);
+	});
 }
 
 /**
@@ -178,16 +186,16 @@ function stringToHex(str) {
  * @returns {Array} Array of group items
  */
 function collectGroups(items) {
-    var groups = [];
+	var groups = [];
 
-    for (var i = 0; i < items.length; i++) {
-        var item = items[i];
-        if (item.typename === 'GroupItem') {
-            groups.push(item);
-        }
-    }
+	for (var i = 0; i < items.length; i++) {
+		var item = items[i];
+		if (item.typename === "GroupItem") {
+			groups.push(item);
+		}
+	}
 
-    return groups;
+	return groups;
 }
 
 /**
@@ -196,20 +204,20 @@ function collectGroups(items) {
  * @returns {Number} Total clip group count
  */
 function countClipGroups(items) {
-    var counter = 0;
+	var counter = 0;
 
-    for (var i = 0; i < items.length; i++) {
-        var item = items[i];
-        if (item.typename === 'GroupItem') {
-            if (item.clipped) {
-                counter++;
-            } else {
-                counter += countClipGroups(item.pageItems);
-            }
-        }
-    }
+	for (var i = 0; i < items.length; i++) {
+		var item = items[i];
+		if (item.typename === "GroupItem") {
+			if (item.clipped) {
+				counter++;
+			} else {
+				counter += countClipGroups(item.pageItems);
+			}
+		}
+	}
 
-    return counter;
+	return counter;
 }
 
 /**
@@ -221,26 +229,29 @@ function countClipGroups(items) {
  * @param {String} actionName - Action name
  */
 function processGroups(items, attr, saveMask, actionSet, actionName) {
-    for (var i = 0; i < items.length; i++) {
-        deselectAll();
-        var item = items[i];
+	for (var i = 0; i < items.length; i++) {
+		deselectAll();
+		var item = items[i];
 
-        if (item.typename === 'GroupItem') {
-            if (item.clipped) {
-                fixEvenOddFillRule(item);
-                trimClipGroup(item, attr, saveMask, actionSet, actionName);
-            } else {
-                // Handle single nested group
-                if (item.pageItems.length === 1 && item.pageItems[0].typename === 'GroupItem') {
-                    var singleItem = item.pageItems[0];
-                    singleItem.moveBefore(item);
-                    trimClipGroup(singleItem, attr, saveMask, actionSet, actionName);
-                } else {
-                    processGroups(item.pageItems, attr, saveMask, actionSet, actionName);
-                }
-            }
-        }
-    }
+		if (item.typename === "GroupItem") {
+			if (item.clipped) {
+				fixEvenOddFillRule(item);
+				trimClipGroup(item, attr, saveMask, actionSet, actionName);
+			} else {
+				// Handle single nested group
+				if (
+					item.pageItems.length === 1 &&
+					item.pageItems[0].typename === "GroupItem"
+				) {
+					var singleItem = item.pageItems[0];
+					singleItem.moveBefore(item);
+					trimClipGroup(singleItem, attr, saveMask, actionSet, actionName);
+				} else {
+					processGroups(item.pageItems, attr, saveMask, actionSet, actionName);
+				}
+			}
+		}
+	}
 }
 
 /**
@@ -248,18 +259,18 @@ function processGroups(items, attr, saveMask, actionSet, actionName) {
  * @param {GroupItem} item - Group to fix
  */
 function fixEvenOddFillRule(item) {
-    for (var i = 0; i < item.pageItems.length; i++) {
-        var currItem = item.pageItems[i];
+	for (var i = 0; i < item.pageItems.length; i++) {
+		var currItem = item.pageItems[i];
 
-        if (currItem.typename === 'GroupItem') {
-            fixEvenOddFillRule(currItem);
-        } else if (currItem.typename === 'CompoundPathItem') {
-            currItem = currItem.pathItems[0];
-            currItem.evenodd = false;
-        } else if (currItem.typename === 'PathItem') {
-            currItem.evenodd = false;
-        }
-    }
+		if (currItem.typename === "GroupItem") {
+			fixEvenOddFillRule(currItem);
+		} else if (currItem.typename === "CompoundPathItem") {
+			currItem = currItem.pathItems[0];
+			currItem.evenodd = false;
+		} else if (currItem.typename === "PathItem") {
+			currItem.evenodd = false;
+		}
+	}
 }
 
 /**
@@ -271,42 +282,43 @@ function fixEvenOddFillRule(item) {
  * @param {String} actionName - Action name
  */
 function trimClipGroup(item, attr, saveMask, actionSet, actionName) {
-    // Save opacity and blending mode
-    if (item.opacity < 100) attr.mOpacity = item.opacity;
-    if (item.blendingMode !== BlendModes.NORMAL) attr.mBlending = item.blendingMode;
+	// Save opacity and blending mode
+	if (item.opacity < 100) attr.mOpacity = item.opacity;
+	if (item.blendingMode !== BlendModes.NORMAL)
+		attr.mBlending = item.blendingMode;
 
-    // Outline any live text in clip group
-    outlineTextInGroup(item);
+	// Outline any live text in clip group
+	outlineTextInGroup(item);
 
-    // Normalize compound paths (trick for compound paths from grouped paths)
-    item.selected = true;
-    normalizeCompoundPaths(selection);
+	// Normalize compound paths (trick for compound paths from grouped paths)
+	item.selected = true;
+	normalizeCompoundPaths(selection);
 
-    // Duplicate filled mask if needed
-    if (saveMask) {
-        duplicateFilledMask(item, attr.mOpacity, attr.mBlending);
-    }
+	// Duplicate filled mask if needed
+	if (saveMask) {
+		duplicateFilledMask(item, attr.mOpacity, attr.mBlending);
+	}
 
-    // Run Pathfinder Crop
-    item.selected = true;
-    if (saveMask) {
-        selection = selection[0]; // Because duplicate mask is selected behind
-    }
-    app.doScript(actionName, actionSet);
+	// Run Pathfinder Crop
+	item.selected = true;
+	if (saveMask) {
+		selection = selection[0]; // Because duplicate mask is selected behind
+	}
+	app.doScript(actionName, actionSet);
 
-    // Restore attributes
-    if (selection.length > 0) {
-        if (attr.mOpacity < 100) {
-            selection[0].opacity = attr.mOpacity;
-        }
-        if (attr.mBlending !== BlendModes.NORMAL) {
-            selection[0].blendingMode = attr.mBlending;
-        }
-    }
+	// Restore attributes
+	if (selection.length > 0) {
+		if (attr.mOpacity < 100) {
+			selection[0].opacity = attr.mOpacity;
+		}
+		if (attr.mBlending !== BlendModes.NORMAL) {
+			selection[0].blendingMode = attr.mBlending;
+		}
+	}
 
-    // Reset attributes
-    attr.mOpacity = 100;
-    attr.mBlending = BlendModes.NORMAL;
+	// Reset attributes
+	attr.mOpacity = 100;
+	attr.mBlending = BlendModes.NORMAL;
 }
 
 /**
@@ -314,36 +326,36 @@ function trimClipGroup(item, attr, saveMask, actionSet, actionName) {
  * @param {GroupItem} group - Group to process
  */
 function outlineTextInGroup(group) {
-    try {
-        for (var i = 0; i < group.pageItems.length; i++) {
-            var item = group.pageItems[i];
+	try {
+		for (var i = 0; i < group.pageItems.length; i++) {
+			var item = group.pageItems[i];
 
-            if (item.typename === 'TextFrame') {
-                var textColor = item.textRange.fillColor;
-                item.selected = true;
-                app.executeMenuCommand('outline');
+			if (item.typename === "TextFrame") {
+				var textColor = item.textRange.fillColor;
+				item.selected = true;
+				app.executeMenuCommand("outline");
 
-                // Restore fill color after outlining
-                for (var j = 0; j < selection.length; j++) {
-                    if (selection[j].typename === 'PathItem') {
-                        selection[j].fillColor = textColor;
-                    } else if (selection[j].typename === 'CompoundPathItem') {
-                        // Trick for compound path from grouped paths
-                        if (selection[j].pathItems.length === 0) {
-                            var tempPath = selection[j].pathItems.add();
-                        }
-                        selection[j].pathItems[0].fillColor = textColor;
-                        if (tempPath) tempPath.remove();
-                    }
-                }
-                deselectAll();
-            } else if (item.typename === 'GroupItem') {
-                outlineTextInGroup(item);
-            }
-        }
-    } catch (e) {
-        // Silently handle outlining errors
-    }
+				// Restore fill color after outlining
+				for (var j = 0; j < selection.length; j++) {
+					if (selection[j].typename === "PathItem") {
+						selection[j].fillColor = textColor;
+					} else if (selection[j].typename === "CompoundPathItem") {
+						// Trick for compound path from grouped paths
+						if (selection[j].pathItems.length === 0) {
+							var tempPath = selection[j].pathItems.add();
+						}
+						selection[j].pathItems[0].fillColor = textColor;
+						if (tempPath) tempPath.remove();
+					}
+				}
+				deselectAll();
+			} else if (item.typename === "GroupItem") {
+				outlineTextInGroup(item);
+			}
+		}
+	} catch (e) {
+		// Silently handle outlining errors
+	}
 }
 
 /**
@@ -351,17 +363,17 @@ function outlineTextInGroup(group) {
  * @param {Array} items - Items to ungroup
  */
 function ungroupItems(items) {
-    for (var i = 0; i < items.length; i++) {
-        if (items[i].typename === 'GroupItem') {
-            var j = items[i].pageItems.length;
-            while (j--) {
-                items[i].pageItems[0].locked = false;
-                items[i].pageItems[0].hidden = false;
-                items[i].pageItems[0].moveBefore(items[i]);
-            }
-            items[i].remove();
-        }
-    }
+	for (var i = 0; i < items.length; i++) {
+		if (items[i].typename === "GroupItem") {
+			var j = items[i].pageItems.length;
+			while (j--) {
+				items[i].pageItems[0].locked = false;
+				items[i].pageItems[0].hidden = false;
+				items[i].pageItems[0].moveBefore(items[i]);
+			}
+			items[i].remove();
+		}
+	}
 }
 
 /**
@@ -369,11 +381,11 @@ function ungroupItems(items) {
  * @param {CompoundPathItem} item - Compound path to fix
  */
 function fixCompoundPath(item) {
-    selection = [item];
-    app.executeMenuCommand('noCompoundPath');
-    ungroupItems(selection);
-    app.executeMenuCommand('compoundPath');
-    deselectAll();
+	selection = [item];
+	app.executeMenuCommand("noCompoundPath");
+	ungroupItems(selection);
+	app.executeMenuCommand("compoundPath");
+	deselectAll();
 }
 
 /**
@@ -382,14 +394,14 @@ function fixCompoundPath(item) {
  * @param {Array} items - Items to normalize
  */
 function normalizeCompoundPaths(items) {
-    var i = items.length;
-    while (i--) {
-        if (items[i].typename === 'GroupItem') {
-            normalizeCompoundPaths(items[i].pageItems);
-        } else if (items[i].typename === 'CompoundPathItem') {
-            fixCompoundPath(items[i]);
-        }
-    }
+	var i = items.length;
+	while (i--) {
+		if (items[i].typename === "GroupItem") {
+			normalizeCompoundPaths(items[i].pageItems);
+		} else if (items[i].typename === "CompoundPathItem") {
+			fixCompoundPath(items[i]);
+		}
+	}
 }
 
 /**
@@ -399,40 +411,43 @@ function normalizeCompoundPaths(items) {
  * @param {BlendMode} blending - Blending mode to restore
  */
 function duplicateFilledMask(group, opacity, blending) {
-    try {
-        for (var i = 0; i < group.pageItems.length; i++) {
-            var item = group.pageItems[i];
-            var itemType = item.typename;
-            var zeroPath = (itemType === 'CompoundPathItem') ? item.pathItems[0] : item;
+	try {
+		for (var i = 0; i < group.pageItems.length; i++) {
+			var item = group.pageItems[i];
+			var itemType = item.typename;
+			var zeroPath = itemType === "CompoundPathItem" ? item.pathItems[0] : item;
 
-            // Check if this is a filled clipping mask
-            if ((itemType === 'PathItem' || itemType === 'CompoundPathItem') &&
-                zeroPath.clipping && zeroPath.filled) {
-                var maskClone = item.duplicate(group, ElementPlacement.PLACEAFTER);
+			// Check if this is a filled clipping mask
+			if (
+				(itemType === "PathItem" || itemType === "CompoundPathItem") &&
+				zeroPath.clipping &&
+				zeroPath.filled
+			) {
+				var maskClone = item.duplicate(group, ElementPlacement.PLACEAFTER);
 
-                // Restore opacity
-                if (opacity < 100) {
-                    maskClone.opacity = opacity;
-                }
+				// Restore opacity
+				if (opacity < 100) {
+					maskClone.opacity = opacity;
+				}
 
-                // Restore blending mode
-                if (blending !== BlendModes.NORMAL) {
-                    maskClone.blendingMode = blending;
-                }
-            }
-        }
-        app.redraw();
-    } catch (e) {
-        // Silently handle duplication errors
-    }
+				// Restore blending mode
+				if (blending !== BlendModes.NORMAL) {
+					maskClone.blendingMode = blending;
+				}
+			}
+		}
+		app.redraw();
+	} catch (e) {
+		// Silently handle duplication errors
+	}
 }
 
 /**
  * Deselect all items
  */
 function deselectAll() {
-    selection = null;
-    app.redraw();
+	selection = null;
+	app.redraw();
 }
 
 // ============================================================================
@@ -440,11 +455,11 @@ function deselectAll() {
 // ============================================================================
 
 if (!AIS.Document.hasDocument()) {
-    alert('No document\nOpen a document and try again');
+	alert("No document\nOpen a document and try again");
 } else {
-    try {
-        main();
-    } catch (e) {
-        AIS.Error.show('Script error', e);
-    }
+	try {
+		main();
+	} catch (e) {
+		AIS.Error.show("Script error", e);
+	}
 }
